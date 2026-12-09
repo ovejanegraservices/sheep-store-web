@@ -512,7 +512,7 @@ if (mainNav) {
     const control = event.target.closest("a, button, [role='button']");
     if (
       !control ||
-      control.matches(":disabled, [aria-disabled='true'], [data-game-launch], .nav-sound-toggle")
+      control.matches(":disabled, [aria-disabled='true'], [data-game-launch], .nav-sound-toggle, .snow-sound-button")
     ) return;
     playClickSound();
   });
@@ -543,185 +543,213 @@ if (mainNav) {
   });
 }
 
-const musicToggle = document.querySelector(".music-toggle");
+const snowfallOverlay = document.querySelector(".snowfall-overlay");
+const snowfallMotionAllowed = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-if (musicToggle instanceof HTMLButtonElement) {
+if (snowfallOverlay instanceof HTMLElement && snowfallMotionAllowed) {
+  const snowflakes = document.createDocumentFragment();
+  const snowflakeSymbols = ["❄", "❅", "❆"];
+
+  for (let index = 0; index < 72; index += 1) {
+    const flake = document.createElement("span");
+    flake.className = "snowfall-flake";
+    if (index % 3 === 0) flake.classList.add("snowfall-flake-soft");
+    flake.textContent = snowflakeSymbols[Math.floor(Math.random() * snowflakeSymbols.length)];
+    flake.style.setProperty("--snow-x", `${Math.random() * 100}%`);
+    flake.style.setProperty("--snow-y", `${Math.random() * 100}%`);
+    flake.style.setProperty("--snow-size", `${Math.random() * 15 + 10}px`);
+    flake.style.setProperty("--snow-drift", `${Math.random() * 180 - 90}px`);
+    flake.style.setProperty("--snow-opacity", `${Math.random() * 0.4 + 0.5}`);
+    snowflakes.append(flake);
+  }
+
+  snowfallOverlay.append(snowflakes);
+  window.setTimeout(() => snowfallOverlay.remove(), 2050);
+}
+
+const snowfallSoundButton = document.querySelector(".snow-sound-button");
+
+if (snowfallSoundButton instanceof HTMLButtonElement) {
+  let snowfallAudioContext = null;
+  let snowfallAutoSoundPlayed = false;
+  let snowfallSoundCooldownUntil = 0;
   const AudioContextConstructor = window.AudioContext;
-  const chords = [
-    [60, 64, 67, 71],
-    [57, 60, 64, 67],
-    [53, 57, 60, 64],
-    [55, 59, 62, 65],
-  ];
-  let musicContext = null;
-  let musicTimer = 0;
+
+  const playSnowfallSound = (force = false) => {
+    if (!snowfallAudioContext || snowfallAudioContext.state !== "running") return;
+    if (!force && snowfallAutoSoundPlayed) return;
+    if (snowfallAudioContext.currentTime < snowfallSoundCooldownUntil) return;
+
+    snowfallAutoSoundPlayed = true;
+    const now = snowfallAudioContext.currentTime;
+    const duration = 1.8;
+    const noiseBuffer = snowfallAudioContext.createBuffer(
+      1,
+      Math.ceil(snowfallAudioContext.sampleRate * duration),
+      snowfallAudioContext.sampleRate,
+    );
+    const noiseSamples = noiseBuffer.getChannelData(0);
+
+    for (let index = 0; index < noiseSamples.length; index += 1) {
+      noiseSamples[index] = (Math.random() * 2 - 1) * (1 - index / noiseSamples.length);
+    }
+
+    const noise = snowfallAudioContext.createBufferSource();
+    const filter = snowfallAudioContext.createBiquadFilter();
+    const noiseGain = snowfallAudioContext.createGain();
+    noise.buffer = noiseBuffer;
+    filter.type = "bandpass";
+    filter.frequency.setValueAtTime(950, now);
+    filter.Q.setValueAtTime(0.45, now);
+    noiseGain.gain.setValueAtTime(0.0001, now);
+    noiseGain.gain.linearRampToValueAtTime(0.018, now + 0.2);
+    noiseGain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+    noise.connect(filter);
+    filter.connect(noiseGain);
+    noiseGain.connect(snowfallAudioContext.destination);
+    noise.start(now);
+    noise.stop(now + duration);
+
+    [784, 988, 1174, 1568].forEach((frequency, index) => {
+      const toneStart = now + index * 0.28;
+      const oscillator = snowfallAudioContext.createOscillator();
+      const toneGain = snowfallAudioContext.createGain();
+      oscillator.type = "sine";
+      oscillator.frequency.setValueAtTime(frequency, toneStart);
+      toneGain.gain.setValueAtTime(0.0001, toneStart);
+      toneGain.gain.exponentialRampToValueAtTime(0.035, toneStart + 0.015);
+      toneGain.gain.exponentialRampToValueAtTime(0.0001, toneStart + 0.62);
+      oscillator.connect(toneGain);
+      toneGain.connect(snowfallAudioContext.destination);
+      oscillator.start(toneStart);
+      oscillator.stop(toneStart + 0.64);
+    });
+
+    snowfallSoundCooldownUntil = now + duration;
+  };
+
+  const resumeSnowfallSound = (force = false) => {
+    if (!snowfallAudioContext) {
+      if (typeof AudioContextConstructor !== "function") {
+        console.warn("El navegador no admite el sonido de nieve.");
+        return;
+      }
+
+      try {
+        snowfallAudioContext = new AudioContextConstructor();
+      } catch (error) {
+        console.error("No se pudo preparar el sonido de nieve.", error);
+        return;
+      }
+    }
+
+    if (snowfallAudioContext.state === "running") {
+      playSnowfallSound(force);
+      return;
+    }
+
+    snowfallAudioContext.resume().then(() => {
+      if (force || (snowfallOverlay instanceof HTMLElement && snowfallOverlay.isConnected)) {
+        playSnowfallSound(force);
+      }
+    }).catch((error) => {
+      if (error.name === "NotAllowedError") {
+        console.info("Pulsa «Escuchar nieve» para activar el efecto de sonido.");
+        return;
+      }
+
+      console.error("No se pudo reproducir el sonido de nieve.", error);
+    });
+  };
+
+  if (snowfallOverlay instanceof HTMLElement && snowfallMotionAllowed) {
+    if (typeof AudioContextConstructor === "function") {
+      try {
+        snowfallAudioContext = new AudioContextConstructor();
+        snowfallAudioContext.resume().then(() => {
+          if (snowfallOverlay.isConnected) playSnowfallSound();
+        }).catch((error) => {
+          if (error.name === "NotAllowedError") {
+            console.info("La reproducción automática del sonido de nieve requiere una interacción.");
+            return;
+          }
+
+          console.error("No se pudo iniciar el sonido de nieve.", error);
+        });
+      } catch (error) {
+        console.error("No se pudo preparar el sonido de nieve.", error);
+      }
+    }
+
+    const unlockSnowfallSound = () => {
+      if (snowfallOverlay.isConnected) resumeSnowfallSound();
+    };
+    document.addEventListener("pointerdown", unlockSnowfallSound, { once: true });
+    document.addEventListener("keydown", unlockSnowfallSound, { once: true });
+  }
+
+  snowfallSoundButton.addEventListener("click", () => resumeSnowfallSound(true));
+}
+
+const musicToggle = document.querySelector(".music-toggle");
+const backgroundMusic = document.querySelector("#background-music");
+
+if (musicToggle instanceof HTMLButtonElement && backgroundMusic instanceof HTMLAudioElement) {
   let musicEnabled = true;
   let musicStartPending = false;
-  let nextMusicStepTime = 0;
-  let musicStep = 0;
-  let noiseBuffer = null;
-  let musicMasterGain = null;
+  backgroundMusic.volume = 0.22;
 
   const updateMusicToggle = () => {
-    const label = musicEnabled ? "Detener música lofi hip hop" : "Reproducir música lofi hip hop";
+    const label = musicEnabled ? "Detener música navideña" : "Reproducir música navideña";
     musicToggle.setAttribute("aria-pressed", String(musicEnabled));
     musicToggle.setAttribute("aria-label", label);
     musicToggle.title = label;
-    musicToggle.querySelector(".music-toggle-label").textContent = musicEnabled ? "Música lofi" : "Activar música";
-  };
-
-  const midiToFrequency = (note) => 440 * 2 ** ((note - 69) / 12);
-
-  const playNote = (note, time, duration, volume, type = "triangle") => {
-    const oscillator = musicContext.createOscillator();
-    const filter = musicContext.createBiquadFilter();
-    const gain = musicContext.createGain();
-
-    oscillator.type = type;
-    oscillator.frequency.setValueAtTime(midiToFrequency(note), time);
-    filter.type = "lowpass";
-    filter.frequency.setValueAtTime(1500, time);
-    gain.gain.setValueAtTime(0.0001, time);
-    gain.gain.exponentialRampToValueAtTime(volume, time + 0.12);
-    gain.gain.setValueAtTime(volume, time + duration * 0.72);
-    gain.gain.exponentialRampToValueAtTime(0.0001, time + duration);
-
-    oscillator.connect(filter);
-    filter.connect(gain);
-    gain.connect(musicMasterGain);
-    oscillator.start(time);
-    oscillator.stop(time + duration + 0.02);
-  };
-
-  const playKick = (time) => {
-    const oscillator = musicContext.createOscillator();
-    const gain = musicContext.createGain();
-
-    oscillator.type = "sine";
-    oscillator.frequency.setValueAtTime(105, time);
-    oscillator.frequency.exponentialRampToValueAtTime(48, time + 0.18);
-    gain.gain.setValueAtTime(0.0001, time);
-    gain.gain.exponentialRampToValueAtTime(0.28, time + 0.008);
-    gain.gain.exponentialRampToValueAtTime(0.0001, time + 0.22);
-    oscillator.connect(gain);
-    gain.connect(musicMasterGain);
-    oscillator.start(time);
-    oscillator.stop(time + 0.23);
-  };
-
-  const playNoise = (time, duration, volume, frequency) => {
-    const source = musicContext.createBufferSource();
-    const filter = musicContext.createBiquadFilter();
-    const gain = musicContext.createGain();
-
-    source.buffer = noiseBuffer;
-    filter.type = "highpass";
-    filter.frequency.setValueAtTime(frequency, time);
-    gain.gain.setValueAtTime(volume, time);
-    gain.gain.exponentialRampToValueAtTime(0.0001, time + duration);
-    source.connect(filter);
-    filter.connect(gain);
-    gain.connect(musicMasterGain);
-    source.start(time);
-    source.stop(time + duration + 0.01);
-  };
-
-  const scheduleMusicStep = (time) => {
-    const step = musicStep % 16;
-    const chord = chords[Math.floor(musicStep / 16) % chords.length];
-
-    if (step === 0 || step === 8) {
-      chord.forEach((note, index) => playNote(note, time, 2.4, index === 3 ? 0.012 : 0.02));
-    }
-    if (step === 0 || step === 10) playNote(chord[0] - 24, time, 0.45, 0.11, "sine");
-    if (step === 0 || step === 8) playKick(time);
-    if (step === 4 || step === 12) playNoise(time, 0.16, 0.055, 1200);
-    playNoise(time, 0.035, step % 4 === 0 ? 0.012 : 0.007, 6500);
-
-    musicStep = (musicStep + 1) % (chords.length * 16);
-  };
-
-  const startMusicScheduler = () => {
-    if (!musicEnabled || musicTimer || musicContext.state !== "running") return;
-    nextMusicStepTime = musicContext.currentTime + 0.05;
-    const stepDuration = 60 / 82 / 2;
-    const scheduleAhead = () => {
-      if (!musicEnabled || musicContext.state !== "running") return;
-      while (nextMusicStepTime < musicContext.currentTime + 0.18) {
-        scheduleMusicStep(nextMusicStepTime);
-        nextMusicStepTime += stepDuration;
-      }
-    };
-
-    scheduleAhead();
-    musicTimer = window.setInterval(scheduleAhead, 80);
+    musicToggle.querySelector(".music-toggle-label").textContent = musicEnabled ? "Música navideña" : "Activar música";
   };
 
   const startMusic = () => {
-    if (!musicEnabled || musicStartPending) return;
-    if (typeof AudioContextConstructor !== "function") {
-      console.warn("El navegador no admite la música de fondo.");
-      musicEnabled = false;
-      updateMusicToggle();
-      return;
-    }
-
-    try {
-      if (!musicContext) {
-        musicContext = new AudioContextConstructor();
-        musicMasterGain = musicContext.createGain();
-        musicMasterGain.gain.value = 0.06;
-        musicMasterGain.connect(musicContext.destination);
-        noiseBuffer = musicContext.createBuffer(1, musicContext.sampleRate, musicContext.sampleRate);
-        const samples = noiseBuffer.getChannelData(0);
-        for (let index = 0; index < samples.length; index += 1) {
-          samples[index] = Math.random() * 2 - 1;
-        }
-      }
-    } catch (error) {
-      console.error("No se pudo preparar la música de fondo.", error);
-      musicEnabled = false;
-      updateMusicToggle();
-      return;
-    }
-
-    if (musicContext.state === "running") {
-      startMusicScheduler();
-      return;
-    }
+    if (!musicEnabled || musicStartPending || !backgroundMusic.paused) return;
 
     musicStartPending = true;
-    musicContext.resume().then(() => {
+    backgroundMusic.play().then(() => {
       musicStartPending = false;
-      startMusicScheduler();
     }).catch((error) => {
       musicStartPending = false;
-      console.error("No se pudo reproducir la música de fondo.", error);
+      if (error.name === "NotAllowedError") {
+        console.info("La reproducción de música requiere una interacción con la página.");
+        return;
+      }
+
+      console.error("No se pudo reproducir la música navideña.", error);
       musicEnabled = false;
       updateMusicToggle();
     });
   };
 
+  const startMusicAfterInteraction = (event) => {
+    if (event.target instanceof Node && musicToggle.contains(event.target)) return;
+    startMusic();
+  };
+
   updateMusicToggle();
-  document.addEventListener("pointerdown", startMusic, { once: true });
-  document.addEventListener("keydown", startMusic, { once: true });
+  document.addEventListener("pointerdown", startMusicAfterInteraction);
+  document.addEventListener("keydown", startMusicAfterInteraction);
+  backgroundMusic.addEventListener("error", () => {
+    console.error("No se pudo cargar assets/audio/christmas-background.mp3.", backgroundMusic.error);
+    musicEnabled = false;
+    updateMusicToggle();
+  });
 
   musicToggle.addEventListener("click", () => {
     musicEnabled = !musicEnabled;
     updateMusicToggle();
 
-    if (!musicEnabled) {
-      window.clearInterval(musicTimer);
-      musicTimer = 0;
-      if (musicContext?.state === "running") {
-        musicContext.suspend().catch((error) => {
-          console.error("No se pudo detener la música de fondo.", error);
-        });
-      }
+    if (musicEnabled) {
+      startMusic();
       return;
     }
 
-    startMusic();
+    backgroundMusic.pause();
   });
 }
 
@@ -2462,4 +2490,57 @@ if (
 
 if (currentYear) {
   currentYear.textContent = String(new Date().getFullYear());
+}
+
+const catalogSection = document.querySelector("#catalogo");
+const catalogElf = document.querySelector(".catalog-elf");
+const catalogElfMotionAllowed = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+if (
+  catalogSection instanceof HTMLElement &&
+  catalogElf instanceof HTMLElement &&
+  catalogElfMotionAllowed &&
+  "IntersectionObserver" in window
+) {
+  let catalogIsVisible = false;
+  let catalogElfTimer = 0;
+
+  const scheduleCatalogElf = () => {
+    if (
+      !catalogIsVisible ||
+      document.hidden ||
+      catalogElfTimer ||
+      catalogElf.classList.contains("is-running")
+    ) return;
+
+    const delay = Math.floor(Math.random() * 61 + 60) * 1000;
+    catalogElfTimer = window.setTimeout(() => {
+      catalogElfTimer = 0;
+      if (catalogIsVisible && !document.hidden) catalogElf.classList.add("is-running");
+    }, delay);
+  };
+
+  const stopCatalogElf = () => {
+    window.clearTimeout(catalogElfTimer);
+    catalogElfTimer = 0;
+    catalogElf.classList.remove("is-running");
+  };
+
+  const catalogVisibilityObserver = new IntersectionObserver(([entry]) => {
+    catalogIsVisible = entry.isIntersecting;
+    if (catalogIsVisible) scheduleCatalogElf();
+    else stopCatalogElf();
+  });
+  catalogVisibilityObserver.observe(catalogSection);
+
+  catalogElf.addEventListener("animationend", (event) => {
+    if (event.animationName !== "catalog-elf-run") return;
+    catalogElf.classList.remove("is-running");
+    scheduleCatalogElf();
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) stopCatalogElf();
+    else scheduleCatalogElf();
+  });
 }

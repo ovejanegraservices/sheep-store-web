@@ -15,14 +15,15 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css?v=20261116-game-performance" />
-    <script src="script.js?v=20261116-game-performance" defer></script>
+    <link rel="stylesheet" href="style.css?v=20261209-holiday-wallpaper-characters" />
+    <script src="script.js?v=20261209-holiday-stickers" defer></script>
   </head>
   <body>
+    <div class="snowfall-overlay" aria-hidden="true"></div>
     <header class="site-header">
       <div class="brand">
         <button class="brand-game-trigger" type="button" data-game-launch aria-label="Escuchar el balido y jugar con Sheep Store" title="Juega con Sheep Store">
-          <img class="brand-mark" src="assets/logo.png" alt="" />
+          <img class="brand-mark" src="assets/sheep-christmas.png" alt="" />
         </button>
         <a class="brand-home" href="#inicio" aria-label="Sheep Store, inicio">
           <span class="brand-name">sheep<span>store</span></span>
@@ -41,18 +42,24 @@
         <button class="nav-sound-toggle" type="button" aria-label="Silenciar sonido de navegación" aria-pressed="true" title="Silenciar sonido de navegación">
           <span class="nav-sound-icon" aria-hidden="true">♪</span>
         </button>
-        <button class="music-toggle" type="button" aria-label="Detener música lofi hip hop" aria-pressed="true" title="Detener música lofi hip hop">
+        <button class="music-toggle" type="button" aria-label="Detener música navideña" aria-pressed="true" title="Detener música navideña">
           <span class="music-toggle-icon" aria-hidden="true">♫</span>
-          <span class="music-toggle-label">Música lofi</span>
+          <span class="music-toggle-label">Música navideña</span>
         </button>
         <a class="nav-cta" href="#soluciones">Encuentra tu solución <span aria-hidden="true">↗</span></a>
       </nav>
     </header>
+    <audio id="background-music" src="assets/audio/christmas-background.mp3" loop preload="none"></audio>
 
     <main>
       <section class="hero" id="inicio">
         <div class="threads-bg" aria-hidden="true">
           <canvas class="threads-canvas"></canvas>
+        </div>
+        <div class="holiday-garland" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span>
         </div>
         <div class="hero-copy">
           <p class="eyebrow"><span class="eyebrow-dot"></span> Tecnología para lo que sigue</p>
@@ -65,15 +72,18 @@
             <a class="button button-primary" href="#catalogo">Explorar catálogo <span aria-hidden="true">↗</span></a>
             <a class="text-link" href="#servicios">Conoce nuestros servicios <span aria-hidden="true">→</span></a>
           </div>
-          <div class="hero-note"><span class="note-icon" aria-hidden="true">✳</span> Tecnología pensada para la vida real.</div>
+          <div class="hero-note">
+            <span class="note-icon" aria-hidden="true">✳</span> Tecnología pensada para la vida real.
+            <button class="snow-sound-button" type="button" aria-label="Escuchar el sonido de la nieve"><span aria-hidden="true">♫</span> Escuchar nieve</button>
+          </div>
         </div>
 
         <div class="hero-art">
           <div class="logo-stage">
             <button class="hero-logo-launch" type="button" data-game-launch aria-label="Escuchar el balido y jugar con la oveja" title="¡Haz clic para jugar!">
               <span class="hero-logo-coin">
-                <img class="hero-logo-face hero-logo-front" src="assets/logo.png" alt="" />
-                <img class="hero-logo-face hero-logo-back" src="assets/logo.png" alt="" aria-hidden="true" />
+                <img class="hero-logo-face hero-logo-front" src="assets/sheep-christmas.png" alt="" />
+                <img class="hero-logo-face hero-logo-back" src="assets/sheep-christmas.png" alt="" aria-hidden="true" />
               </span>
             </button>
           </div>
@@ -90,6 +100,14 @@
       </section>
 
       <section class="section catalog-section" id="catalogo">
+        <div class="catalog-stickers" aria-hidden="true">
+          <img class="catalog-sticker sticker-santa-cat" src="assets/christmas-stickers/santa-cat.png" alt="" />
+          <img class="catalog-sticker sticker-reindeer-dog" src="assets/christmas-stickers/reindeer-dog.png" alt="" />
+          <img class="catalog-sticker sticker-snowman-bunny" src="assets/christmas-stickers/snowman-bunny.png" alt="" />
+          <img class="catalog-sticker sticker-elf-hamster" src="assets/christmas-stickers/elf-hamster.png" alt="" />
+          <img class="catalog-sticker sticker-scarf-corgi" src="assets/christmas-stickers/scarf-corgi.png" alt="" />
+          <img class="catalog-sticker sticker-christmas-cat" src="assets/christmas-stickers/christmas-cat.png" alt="" />
+        </div>
         <div class="section-heading">
           <div>
             <p class="eyebrow">Una selección para ti</p>
@@ -214,9 +232,14 @@
             </div>
           </div>
         </div>
+        <span class="catalog-elf" aria-hidden="true"><span>🧝</span></span>
       </section>
 
       <section class="wallpapers-section" id="fondos">
+        <div class="wallpapers-stickers" aria-hidden="true">
+          <img class="wallpapers-sticker wallpapers-snowman" src="assets/christmas-stickers/wallpaper-snowman.png?v=20261209-refined" alt="" />
+          <img class="wallpapers-sticker wallpapers-elf" src="assets/christmas-stickers/wallpaper-elf.png?v=20261209-refined" alt="" />
+        </div>
         <div class="section wallpapers-inner">
           <div class="section-heading wallpapers-heading">
             <div>
@@ -444,6 +467,15 @@
 
       <section class="closing-section" id="soluciones">
         <div class="closing-orb" aria-hidden="true"></div>
+        <div class="holiday-garland holiday-garland-closing" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span>
+        </div>
+        <div class="closing-dog-scene" aria-hidden="true">
+          <img src="assets/christmas-stickers/doghouse-christmas.png" alt="" />
+          <img class="closing-dog-tail" src="assets/christmas-stickers/dog-tail.png" alt="" />
+        </div>
         <p class="eyebrow">Tu próximo paso empieza aquí</p>
         <h2>¿Listo para llevar<br />tus ideas <span>más lejos?</span></h2>
         <p>Explora nuestras soluciones y encuentra la tecnología que va contigo.</p>
@@ -455,7 +487,7 @@
       <div class="brand footer-brand">
         <div class="footer-brand-main">
           <button class="brand-game-trigger" type="button" data-game-launch aria-label="Escuchar el balido y jugar con Sheep Store" title="Juega con Sheep Store">
-            <img class="brand-mark" src="assets/logo.png" alt="" />
+            <img class="brand-mark" src="assets/sheep-christmas.png" alt="" />
           </button>
           <a class="brand-home" href="#inicio" aria-label="Sheep Store, volver al inicio">
             <span class="brand-name">sheep<span>store</span></span>
@@ -1063,7 +1095,7 @@
         <strong id="game-store-window-title">Sheep Store · Juegos</strong>
         <button class="game-store-window-close" type="button" aria-label="Cerrar la tienda de juegos">×</button>
       </header>
-      <iframe class="game-store-frame" src="assets/game-store-preview.html?v=20261124-game-covers" title="Tienda de juegos Sheep Store"></iframe>
+      <iframe class="game-store-frame" src="assets/game-store-preview.html?v=20261209-holiday-everywhere" title="Tienda de juegos Sheep Store"></iframe>
     </dialog>
   </body>
 </html>

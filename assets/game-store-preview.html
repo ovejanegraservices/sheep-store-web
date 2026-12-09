@@ -653,18 +653,40 @@
     .web-game-play, .web-game-back { min-height: 35px; padding: 0 12px; border: 1px solid #ffffff25; border-radius: 3px; background: #1b3929; color: #fff; cursor: pointer; font-size: 10px; font-weight: 700; }
     .web-game-play { width: 100%; margin-top: auto; }
     .web-game-play:hover, .web-game-back:hover { background: #315940; }
-    .flash-game-dialog { width: min(1120px, calc(100vw - 24px)); max-width: none; max-height: calc(100vh - 24px); margin: auto; padding: 0; overflow: auto; border: 1px solid #ffffff24; border-radius: 7px; background: #141815; color: #e8ece6; box-shadow: 0 28px 90px #000b; }
+    .flash-game-dialog {
+      box-sizing: border-box;
+      width: min(820px, calc(100vw - 24px), calc(100vh - 24px));
+      height: min(820px, calc(100vw - 24px), calc(100vh - 24px));
+      width: min(820px, calc(100vw - 24px), calc(100dvh - 24px));
+      height: min(820px, calc(100vw - 24px), calc(100dvh - 24px));
+      aspect-ratio: 1;
+      max-width: none;
+      max-height: none;
+      margin: auto;
+      padding: 0;
+      overflow: hidden;
+      border: 1px solid #ffffff24;
+      border-radius: 7px;
+      background: #141815;
+      color: #e8ece6;
+      box-shadow: 0 28px 90px #000b;
+    }
     .flash-game-dialog::backdrop { background: #050705e8; backdrop-filter: blur(7px); }
-    .flash-game-dialog-inner { padding: clamp(12px, 2vw, 22px); }
-    .flash-game-dialog-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; margin-bottom: 8px; }
+    .flash-game-dialog-inner { position: relative; box-sizing: border-box; width: 100%; height: 100%; overflow: hidden; }
+    .flash-game-dialog-header { position: absolute; z-index: 2; top: 10px; right: 10px; left: 10px; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 8px; border: 1px solid #ffffff24; border-radius: 5px; background: rgba(20, 24, 21, 0.92); backdrop-filter: blur(8px); }
+    .flash-game-dialog-heading { min-width: 0; }
     .flash-game-dialog-header .eyebrow { margin-bottom: 5px; }
-    .flash-game-dialog-header h2 { margin: 0; color: #f0f2ec; font-family: Georgia, serif; font-size: clamp(18px, 3vw, 26px); font-weight: 600; }
+    .flash-game-dialog-header h2 { margin: 0; color: #f0f2ec; font-family: Georgia, serif; font-size: clamp(18px, 3vw, 26px); font-weight: 600; overflow-wrap: anywhere; }
+    .flash-game-dialog-actions { display: flex; align-items: center; gap: 10px; flex: 0 0 auto; }
+    .flash-game-volume-control { display: flex; align-items: center; gap: 6px; color: #e8ece6; font-size: 11px; white-space: nowrap; }
+    .flash-game-volume-control input { width: clamp(72px, 12vw, 124px); accent-color: #a4d76c; }
+    .flash-game-volume-control output { min-width: 3ch; color: #aab4a8; font-size: 10px; font-variant-numeric: tabular-nums; text-align: right; }
     .flash-game-dialog-close { display: grid; width: 38px; height: 38px; flex: 0 0 auto; place-items: center; border: 1px solid #ffffff24; border-radius: 4px; background: #20241f; color: #f2f4ef; cursor: pointer; font-size: 22px; }
     .flash-game-dialog-close:hover { background: #315940; }
-    .flash-game-description { margin: 0 0 8px; color: #aab4a8; font-size: 11px; line-height: 1.5; }
-    .web-game-status { min-height: 20px; margin: 0 0 8px; color: #c9d6c6; font-size: 11px; }
-    .flash-player-container { min-height: 260px; overflow: hidden; border: 1px solid #ffffff16; border-radius: 5px; background: #090b09; }
-    .flash-player-container ruffle-player { display: block; width: 100%; height: min(68vh, 760px); min-height: 260px; }
+    .flash-game-description { position: absolute; z-index: 2; right: 10px; bottom: 42px; left: 10px; max-height: 2.8em; overflow-y: auto; margin: 0; padding: 6px 8px; border: 1px solid #ffffff18; border-radius: 5px; background: rgba(20, 24, 21, 0.92); color: #aab4a8; font-size: 11px; line-height: 1.4; }
+    .web-game-status { position: absolute; z-index: 2; right: 10px; bottom: 10px; left: 10px; min-height: 16px; max-height: 2.8em; overflow-y: auto; margin: 0; padding: 5px 8px; border: 1px solid #ffffff18; border-radius: 5px; background: rgba(20, 24, 21, 0.92); color: #c9d6c6; font-size: 11px; }
+    .flash-player-container { position: absolute; inset: 0; min-height: 0; overflow: hidden; background: #090b09; }
+    .flash-player-container ruffle-player { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
     @media (max-width: 900px) {
       .web-games-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
@@ -675,7 +697,18 @@
     @media (max-width: 520px) {
       .web-games-grid { grid-template-columns: 1fr; }
       .web-game-card-info { min-height: 144px; }
-      .flash-player-container ruffle-player { height: 60vh; min-height: 220px; }
+      .flash-game-dialog-inner { padding: 0; }
+      .flash-game-dialog-header, .flash-game-dialog-actions { gap: 6px; }
+      .flash-game-dialog-header { top: 8px; right: 8px; left: 8px; }
+      .flash-game-volume-control { gap: 4px; }
+      .flash-game-volume-control input { width: clamp(58px, 20vw, 90px); }
+      .flash-game-dialog-close { width: 34px; height: 34px; }
+      .flash-game-description, .web-game-status { right: 8px; left: 8px; }
+      .flash-game-description { bottom: 40px; }
+      .web-game-status { bottom: 8px; }
+    }
+    @media (max-width: 380px) {
+      .flash-game-volume-label { display: none; }
     }
     @media (max-width: 700px) {
       .toolbar { overflow: visible; }
@@ -685,13 +718,140 @@
       .game-rating-header { align-items: start; flex-direction: column; }
       .game-rating-picker .game-rating-star { width: 25px; }
     }
+    :root {
+      --holiday-red: #b94d46;
+      --holiday-green: #315940;
+      --holiday-gold: #dfc583;
+    }
+    body {
+      background:
+        radial-gradient(ellipse at 9% 0, rgba(185, 77, 70, 0.13), transparent 35rem),
+        radial-gradient(ellipse at 92% 8%, rgba(49, 89, 64, 0.2), transparent 36rem),
+        #10110f;
+    }
+    .holiday-store-lights {
+      position: fixed;
+      z-index: 100;
+      top: 0;
+      left: 0;
+      display: flex;
+      width: 100%;
+      height: 13px;
+      align-items: flex-start;
+      justify-content: space-around;
+      padding: 0 3%;
+      pointer-events: none;
+    }
+    .holiday-store-lights::before {
+      position: absolute;
+      top: -9px;
+      right: 2%;
+      left: 2%;
+      height: 22px;
+      border-bottom: 1px solid rgba(223, 197, 131, 0.55);
+      border-radius: 0 0 50% 50%;
+      content: "";
+    }
+    .holiday-store-lights span {
+      position: relative;
+      z-index: 1;
+      width: 8px;
+      height: 10px;
+      border-radius: 45% 45% 50% 50%;
+      background: #e2c36e;
+      box-shadow: 0 0 9px rgba(255, 222, 143, 0.75);
+      animation: store-light-twinkle 1.8s ease-in-out infinite alternate;
+    }
+    .holiday-store-lights span:nth-child(3n + 1) { background: #d65b50; box-shadow: 0 0 9px rgba(238, 105, 88, 0.72); }
+    .holiday-store-lights span:nth-child(3n + 2) { background: #72a983; box-shadow: 0 0 9px rgba(111, 190, 141, 0.68); }
+    .holiday-store-lights span:nth-child(4n) { animation-delay: 0.45s; }
+    @keyframes store-light-twinkle {
+      from { opacity: 0.5; filter: brightness(0.82); }
+      to { opacity: 1; filter: brightness(1.3); }
+    }
+    .store-header { border-bottom: 1px solid rgba(223, 197, 131, 0.24); }
+    .store-brand img { border: 1px solid rgba(223, 197, 131, 0.72); }
+    .holiday-deer-mark { margin-left: 2px; font-size: 17px; filter: drop-shadow(0 0 5px rgba(223, 197, 131, 0.55)); }
+    .holiday-shop-tag {
+      padding: 5px 8px;
+      border: 1px solid rgba(223, 197, 131, 0.42);
+      border-radius: 999px;
+      background: rgba(185, 77, 70, 0.12);
+      color: #e7cd92;
+      font-size: 8px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      white-space: nowrap;
+    }
+    .view-tab.active,
+    .view-tab:hover { border-color: var(--holiday-gold); background: var(--holiday-green); color: #fff; }
+    .view-tab:focus-visible { outline-color: var(--holiday-gold); }
+    .toolbar { border-color: rgba(223, 197, 131, 0.24); background: linear-gradient(90deg, #4b2929, #254735 55%, #3b3426); }
+    .filter.active,
+    .filter:hover { border-color: var(--holiday-gold); background: var(--holiday-green); color: #fff; }
+    .category-toggle:hover,
+    .category-toggle[aria-expanded="true"],
+    .category-toggle.active { border-color: var(--holiday-gold); background: #4b2929; color: #fff4d8; }
+    .feature-info { background: linear-gradient(145deg, #293b30, #17231b); }
+    .feature-info .eyebrow { color: #e4c77e; }
+    .feature-game-link { border: 1px solid var(--holiday-gold); background: var(--holiday-red); color: #fff; }
+    .feature-game-link:hover { background: #ca5a4f; }
+    .feature-arrow:hover { background: var(--holiday-red); }
+    .feature-dot[aria-pressed="true"] { background: var(--holiday-gold); }
+    .game {
+      position: relative;
+      border: 1px solid rgba(223, 197, 131, 0.16);
+      border-radius: 7px;
+      transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+    }
+    .game::after {
+      position: absolute;
+      z-index: 5;
+      top: 7px;
+      right: 8px;
+      color: #f0d48f;
+      content: "✦";
+      font-size: 12px;
+      text-shadow: 0 0 9px rgba(240, 212, 143, 0.85);
+      pointer-events: none;
+    }
+    .game:hover { border-color: rgba(223, 197, 131, 0.7); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.38), 0 0 16px rgba(185, 77, 70, 0.1); }
+    .add { border: 1px solid rgba(223, 197, 131, 0.62); border-radius: 5px; background: var(--holiday-green); color: #fff; }
+    .add:hover { background: var(--holiday-red); color: #fff; }
+    .news-section { position: relative; overflow: hidden; border: 1px solid rgba(223, 197, 131, 0.32); border-radius: 10px; background: linear-gradient(145deg, #1d2b21, #171a16 66%, #28201b); box-shadow: 0 14px 36px rgba(0, 0, 0, 0.22); }
+    .news-heading h2::after { margin-left: 7px; color: #e4c77e; content: "❄"; font-size: 15px; }
+    .news-status { color: #b5d5a5; }
+    .news-item { position: relative; border-color: rgba(223, 197, 131, 0.2); border-radius: 8px; background: linear-gradient(155deg, #202a21, #1b1d19); transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease; }
+    .news-item:hover { transform: translateY(-3px); border-color: rgba(223, 197, 131, 0.68); box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3); }
+    .news-item-source { color: #e29b7a; }
+    .news-item-link { color: #a7d6a5; }
+    .news-item-link:hover { color: #f0d48f; }
+    .news-projection-note { color: #c1b99f; }
+    .news-projection-note::before { margin-right: 5px; color: #d5b66e; content: "✦"; }
+    .web-game-card { border-color: rgba(223, 197, 131, 0.2); border-radius: 8px; background: linear-gradient(155deg, #202a21, #1b1d19); }
+    .web-game-card:hover { border-color: rgba(223, 197, 131, 0.68); }
+    .web-game-card-info { background: linear-gradient(180deg, #202a21, #1b1d19); }
+    .web-game-card-info h3 { color: #f0eee3; }
+    .empty-state { border-color: rgba(223, 197, 131, 0.32); }
+    @media (max-width: 700px) {
+      .holiday-shop-tag { display: none; }
+      .news-section { border-radius: 7px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .holiday-store-lights span { animation: none; }
+      .news-item:hover { transform: none; }
+    }
   </style>
 </head>
 <body>
+  <div class="holiday-store-lights" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
   <section class="store-dialog" aria-label="Vista de ejemplo de la tienda de juegos">
     <header class="store-header">
-      <div class="store-brand"><img src="logo.png" alt="" /><strong>sheepstore</strong></div>
-      <div class="store-title"><h1 id="current-section-title">TIENDA</h1><nav class="view-tabs" aria-label="Secciones principales"><button class="view-tab active" type="button" data-view="store" aria-controls="store-view" aria-pressed="true">Tienda</button><button class="view-tab" type="button" data-view="news" aria-controls="news" aria-pressed="false">Noticias</button></nav></div>
+      <div class="store-brand"><img src="sheep-christmas.png" alt="" /><strong>sheepstore</strong><span class="holiday-deer-mark" aria-hidden="true">🦌</span></div>
+      <div class="store-title"><h1 id="current-section-title">TIENDA</h1><nav class="view-tabs" aria-label="Secciones principales"><button class="view-tab active" type="button" data-view="store" aria-controls="store-view" aria-pressed="true">Tienda</button><button class="view-tab" type="button" data-view="news" aria-controls="news" aria-pressed="false">Noticias</button></nav><span class="holiday-shop-tag">ESPECIAL DE NAVIDAD</span></div>
       <button class="close">Cuenta <span>S</span></button>
     </header>
     <nav class="toolbar" id="store-toolbar" aria-label="Filtros de la tienda">
@@ -868,8 +1028,16 @@
       <dialog class="flash-game-dialog" id="flash-game-dialog" aria-labelledby="flash-game-title" aria-describedby="flash-game-description">
         <div class="flash-game-dialog-inner">
           <header class="flash-game-dialog-header">
-            <div><p class="eyebrow">JUEGO WEB · RUFFLE</p><h2 id="flash-game-title"></h2></div>
-            <button class="flash-game-dialog-close" id="flash-game-close" type="button" aria-label="Cerrar juego">×</button>
+            <div class="flash-game-dialog-heading"><p class="eyebrow">JUEGO WEB · RUFFLE</p><h2 id="flash-game-title"></h2></div>
+            <div class="flash-game-dialog-actions">
+              <label class="flash-game-volume-control">
+                <span aria-hidden="true">🔊</span>
+                <span class="flash-game-volume-label">Volumen</span>
+                <input id="flash-game-volume" type="range" min="0" max="100" step="1" value="100" aria-label="Volumen del juego" title="Volumen del juego">
+                <output id="flash-game-volume-value" for="flash-game-volume">100%</output>
+              </label>
+              <button class="flash-game-dialog-close" id="flash-game-close" type="button" aria-label="Cerrar juego">×</button>
+            </div>
           </header>
           <p class="flash-game-description" id="flash-game-description"></p>
           <p class="web-game-status" id="flash-game-status" role="status" aria-live="polite"></p>
@@ -1373,6 +1541,8 @@
     const flashGameDescription = document.querySelector("#flash-game-description");
     const flashGameStatus = document.querySelector("#flash-game-status");
     const flashPlayerContainer = document.querySelector("#flash-player-container");
+    const flashGameVolume = document.querySelector("#flash-game-volume");
+    const flashGameVolumeValue = document.querySelector("#flash-game-volume-value");
     const flashGameClose = document.querySelector("#flash-game-close");
     let activeFilter = "Todos";
     let flashGames = [];
@@ -1647,7 +1817,8 @@
         !(flashGameTitle instanceof HTMLElement) ||
         !(flashGameDescription instanceof HTMLElement) ||
         !(flashGameStatus instanceof HTMLElement) ||
-        !(flashPlayerContainer instanceof HTMLElement)
+        !(flashPlayerContainer instanceof HTMLElement) ||
+        !(flashGameVolume instanceof HTMLInputElement)
       ) return;
       flashGameTitle.textContent = game.title;
       flashGameDescription.textContent = game.description;
@@ -1662,16 +1833,28 @@
       flashPlayerContainer.replaceChildren();
       const player = window.RufflePlayer.newest().createPlayer();
       player.setAttribute("aria-label", `Juego Flash: ${game.title}`);
+      player.volume = flashGameVolume.valueAsNumber / 100;
       flashPlayerContainer.append(player);
       activeFlashPlayer = player;
       player.ruffle().load(game.src).then(() => {
         if (activeFlashPlayer === player) {
+          player.volume = flashGameVolume.valueAsNumber / 100;
           flashGameStatus.textContent = `${game.title} se cargó en Ruffle. Si no inicia, puede depender de un servicio externo antiguo o de una función no compatible.`;
         }
       }).catch((error) => {
         console.error(`No se pudo cargar el juego Flash ${game.title}.`, error);
         if (activeFlashPlayer === player) flashGameStatus.textContent = `No se pudo cargar ${game.title}. Prueba otro juego.`;
       });
+    }
+
+    function updateFlashGameVolume() {
+      if (!(flashGameVolume instanceof HTMLInputElement) || !(flashGameVolumeValue instanceof HTMLOutputElement)) {
+        console.error("No se encontró el control de volumen del juego.");
+        return;
+      }
+      const percent = flashGameVolume.valueAsNumber;
+      flashGameVolumeValue.value = `${percent}%`;
+      if (activeFlashPlayer) activeFlashPlayer.volume = percent / 100;
     }
 
     function closeWebGame() {
@@ -1694,6 +1877,8 @@
       openFlashGame(game);
     });
     flashGameSearch?.addEventListener("input", renderFlashCatalog);
+    flashGameVolume?.addEventListener("input", updateFlashGameVolume);
+    updateFlashGameVolume();
     flashGameClose?.addEventListener("click", closeWebGame);
     flashGameDialog?.addEventListener("click", (event) => {
       if (event.target === flashGameDialog) closeWebGame();
