@@ -1,0 +1,18 @@
+{
+  "name": "sheep-store-web",
+  "main": "./worker.js",
+  "compatibility_date": "2026-11-16",
+  "assets": {
+    "directory": "./",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "sheep-store-ratings",
+      "database_id": "6adaa776-c9c6-497f-9c4e-ae571536b30a",
+      "migrations_dir": "migrations"
+    }
+  ]
+}

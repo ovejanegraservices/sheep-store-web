@@ -1,0 +1,1268 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111111" />
+    <meta
+      name="description"
+      content="Sheep Store: tecnología, servicios y fondos de pantalla gratuitos para personalizar tus dispositivos."
+    />
+    <title>Sheep Store — Tecnología con propósito</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css?v=20261217-loq-zoom-clean" />
+    <script src="script.js?v=20261217-elf-direction-reset" defer></script>
+  </head>
+  <body>
+    <div class="snowfall-overlay" aria-hidden="true"></div>
+    <header class="site-header">
+      <div class="brand">
+        <button class="brand-game-trigger" type="button" data-game-launch aria-label="Escuchar el balido y jugar con Sheep Store" title="Juega con Sheep Store">
+          <img class="brand-mark" src="assets/sheep-christmas.png" alt="" />
+        </button>
+        <a class="brand-home" href="#inicio" aria-label="Sheep Store, inicio">
+          <span class="brand-name">sheep<span>store</span></span>
+        </a>
+      </div>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Abrir menú">
+        <span></span><span></span>
+      </button>
+      <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
+        <a href="#catalogo" data-hover-sound>Catálogo</a>
+        <a href="#catalogo" data-hover-sound data-game-category-link>Juegos</a>
+        <a href="#fondos" data-hover-sound>Fondos gratis</a>
+        <a href="#servicios" data-hover-sound>Servicios</a>
+        <a href="#nosotros" data-hover-sound>Nosotros</a>
+        <a href="#contacto" data-hover-sound="contact">Contáctanos</a>
+        <button class="nav-sound-toggle" type="button" aria-label="Silenciar sonido de navegación" aria-pressed="true" title="Silenciar sonido de navegación">
+          <span class="nav-sound-icon" aria-hidden="true">♪</span>
+        </button>
+        <button class="music-toggle" type="button" aria-label="Detener música navideña" aria-pressed="true" title="Detener música navideña">
+          <span class="music-toggle-icon" aria-hidden="true">♫</span>
+          <span class="music-toggle-label">Música navideña</span>
+        </button>
+        <a class="nav-cta" href="#soluciones">Encuentra tu solución <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+    <audio id="background-music" src="assets/audio/christmas-background.mp3" loop preload="none"></audio>
+
+    <main>
+      <section class="hero" id="inicio">
+        <div class="hero-video-backdrop" aria-hidden="true">
+          <video class="hero-background-video" autoplay muted loop playsinline preload="metadata" poster="assets/hero-boomerang-poster.jpg">
+            <source src="assets/hero-boomerang.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> Tecnología para lo que sigue</p>
+          <h1>Ideas grandes.<br />Tecnología <span>que acompaña.</span></h1>
+          <p class="hero-description">
+            Productos que inspiran y servicios que hacen que todo funcione.
+            Encuentra en Sheep Store un mejor camino para conectar con lo que importa.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#catalogo">Explorar catálogo <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="#servicios">Conoce nuestros servicios <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="hero-note">
+            <span class="note-icon" aria-hidden="true">✳</span> Tecnología pensada para la vida real.
+            <button class="snow-sound-button" type="button" aria-label="Escuchar el sonido de la nieve"><span aria-hidden="true">♫</span> Escuchar nieve</button>
+          </div>
+        </div>
+
+        <div class="hero-art">
+          <div class="logo-stage">
+            <button class="hero-logo-launch" type="button" data-game-launch aria-label="Escuchar el balido y jugar con la oveja" title="¡Haz clic para jugar!">
+              <span class="hero-logo-coin">
+                <img class="hero-logo-face hero-logo-front" src="assets/sheep-christmas.png" alt="" />
+                <img class="hero-logo-face hero-logo-back" src="assets/sheep-christmas.png" alt="" aria-hidden="true" />
+              </span>
+            </button>
+          </div>
+          <div class="art-tag"><span></span> HECHO PARA TI</div>
+          <div class="art-caption"><span>01</span> Un mundo más conectado</div>
+        </div>
+        <a class="scroll-cue" href="#catalogo"><span></span> DESLIZA PARA DESCUBRIR</a>
+      </section>
+
+      <section class="led-strip" aria-label="Oveja Sheep Store en pantalla LED pixel art">
+        <div class="led-screen">
+          <span class="led-sheen" aria-hidden="true"></span>
+          <div class="led-chase">
+            <picture class="led-sheep-picture">
+              <source media="(prefers-reduced-motion: reduce)" srcset="assets/sheep-pixel-run-still.png" />
+              <img class="led-sheep" src="assets/sheep-pixel-run.gif" alt="Oveja pixel art de Sheep Store corriendo hacia la izquierda mientras la persiguen unos fantasmas" />
+            </picture>
+            <div class="led-chasers" aria-hidden="true">
+              <img class="led-chaser" src="assets/led-chaser-rose.png" alt="" />
+              <img class="led-chaser" src="assets/led-chaser-mint.png" alt="" />
+              <img class="led-chaser" src="assets/led-chaser-cyan.png" alt="" />
+              <img class="led-chaser" src="assets/led-chaser-violet.png" alt="" />
+              <img class="led-chaser" src="assets/led-chaser-amber.png" alt="" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section catalog-section" id="catalogo">
+        <div class="catalog-stickers" aria-hidden="true">
+          <img class="catalog-sticker sticker-santa-cat" src="assets/christmas-stickers/santa-cat.png" alt="" />
+          <img class="catalog-sticker sticker-reindeer-dog" src="assets/christmas-stickers/reindeer-dog.png" alt="" />
+          <img class="catalog-sticker sticker-snowman-bunny" src="assets/christmas-stickers/snowman-bunny.png" alt="" />
+          <img class="catalog-sticker sticker-elf-hamster" src="assets/christmas-stickers/elf-hamster.png" alt="" />
+          <img class="catalog-sticker sticker-scarf-corgi" src="assets/christmas-stickers/scarf-corgi.png" alt="" />
+          <img class="catalog-sticker sticker-christmas-cat" src="assets/christmas-stickers/christmas-cat.png" alt="" />
+        </div>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow catalog-eyebrow">Una selección para ti</p>
+            <h2>Cumplimos todas <br />tus <span>necesidades.</span></h2>
+          </div>
+          <p class="section-intro">
+            Explora equipos, accesorios, servicios y programas para que tu
+            tecnología te acompañe en cada etapa.
+          </p>
+        </div>
+        <div class="category-tabs" role="group" aria-label="Filtrar el catálogo">
+          <button class="category-tab is-active" type="button" data-filter="todos" aria-pressed="true">Todo</button>
+          <button class="category-tab" type="button" data-filter="computacion" aria-pressed="false">PC - Escritorio</button>
+          <button class="category-tab" type="button" data-filter="juegos" aria-pressed="false">Juegos</button>
+          <button class="category-tab" type="button" data-filter="laptops" aria-pressed="false">Laptops</button>
+          <button class="category-tab" type="button" data-filter="accesorios" aria-pressed="false">Accesorios</button>
+          <button class="category-tab" type="button" data-filter="servicios" aria-pressed="false">Servicios</button>
+          <button class="category-tab" type="button" data-filter="programas" aria-pressed="false">Programas</button>
+        </div>
+        <div class="product-marquee" role="region" aria-label="Categorías de Sheep Store; arrastra o usa la rueda para desplazarte" tabindex="0">
+          <div class="product-marquee-track">
+            <div class="product-grid product-marquee-group">
+          <article class="product-card" data-category="computacion">
+            <div class="product-art product-art-laptop product-art-pc">
+              <img class="desktop-pc-image" src="assets/pc-sheep-office.png" alt="Gabinete negro de PC de oficina Sheep Store con iluminación frontal" loading="lazy" decoding="async" />
+              <span class="art-index">01 / 06</span>
+              <button class="product-art-action" type="button" data-open-store data-store-category="computacion" aria-haspopup="dialog" aria-controls="store-dialog" aria-label="Abrir la tienda de PC de escritorio"></button>
+            </div>
+            <div class="product-info">
+              <div><h3>PC - Escritorio</h3><p>Equipos listos para tus próximos proyectos.</p></div>
+              <button class="round-link" type="button" data-open-store data-store-category="computacion" aria-haspopup="dialog" aria-controls="store-dialog" aria-label="Ver PC de escritorio en la tienda">↗</button>
+            </div>
+          </article>
+          <article class="product-card" data-category="laptops">
+            <div class="product-art product-art-laptop">
+              <img class="laptop-product-image" src="assets/laptop-open-still.png" alt="" loading="lazy" decoding="async" />
+              <span class="art-index">02 / 06</span>
+              <button class="product-art-action" type="button" data-open-store data-store-category="laptops" aria-haspopup="dialog" aria-controls="store-dialog" aria-label="Abrir la tienda de laptops"></button>
+            </div>
+            <div class="product-info">
+              <div><h3>Laptops</h3><p>Equipos listos para trabajar, estudiar y crear donde estés.</p></div>
+              <button class="round-link" type="button" data-open-store data-store-category="laptops" aria-haspopup="dialog" aria-controls="store-dialog" aria-label="Ver laptops en la tienda">↗</button>
+            </div>
+          </article>
+          <article class="product-card" data-category="accesorios">
+            <div class="product-art product-art-audio">
+              <img class="accessories-cover" src="assets/headphones-sheep.png" alt="Audífonos negros con el logo de la oveja Sheep Store" loading="lazy" decoding="async" />
+              <span class="art-index">03 / 06</span>
+              <button class="product-art-action" type="button" data-open-store data-store-category="accesorios" aria-haspopup="dialog" aria-controls="store-dialog" aria-label="Abrir la tienda de accesorios"></button>
+            </div>
+            <div class="product-info">
+              <div><h3>Accesorios</h3><p>Detalles que elevan tu experiencia.</p></div>
+              <button class="round-link" type="button" data-open-store data-store-category="accesorios" aria-haspopup="dialog" aria-controls="store-dialog" aria-label="Ver accesorios en la tienda">↗</button>
+            </div>
+          </article>
+          <article class="product-card" data-category="servicios">
+            <div class="product-art product-art-service">
+              <img class="maintenance-cover" src="assets/sheep-maintenance-cover.png" alt="Logo de Sheep Store en una escena tecnológica oscura" loading="lazy" decoding="async" />
+              <svg class="maintenance-screwdriver" viewBox="0 0 120 190" aria-hidden="true">
+                <defs>
+                  <linearGradient id="screwdriver-handle" x1="0" x2="1" y1="0" y2="1">
+                    <stop offset="0" stop-color="#f4f4f4" />
+                    <stop offset="0.48" stop-color="#aeb6bc" />
+                    <stop offset="1" stop-color="#626c75" />
+                  </linearGradient>
+                  <linearGradient id="screwdriver-shaft" x1="0" x2="1">
+                    <stop offset="0" stop-color="#6f8995" />
+                    <stop offset="0.5" stop-color="#effaff" />
+                    <stop offset="1" stop-color="#607c88" />
+                  </linearGradient>
+                </defs>
+                <path d="M92 13 76 52" fill="none" stroke="#d7f5ff" stroke-linecap="round" stroke-width="4" />
+                <path d="m76 52-28 68" fill="none" stroke="url(#screwdriver-shaft)" stroke-linecap="round" stroke-width="8" />
+                <path d="m45 113 10 5-6 14-13-6z" fill="#a8dcec" stroke="#e9fbff" stroke-width="2" />
+                <path d="m42 127-7-3-15 35 17 10 19-33-10-6z" fill="url(#screwdriver-handle)" stroke="#effaff" stroke-width="2" />
+                <path d="m27 152 12 7m-17 1 11 7" fill="none" stroke="#657782" stroke-linecap="round" stroke-width="3" />
+                <path d="m92 13 4-9m-4 9 8 3" fill="none" stroke="#e8fbff" stroke-linecap="round" stroke-width="3" />
+                <path d="m50 116 6-14" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="2" opacity=".8" />
+              </svg>
+              <span class="maintenance-glint" aria-hidden="true"></span>
+              <span class="art-index">04 / 06</span>
+              <button class="product-art-action" type="button" data-open-services aria-haspopup="dialog" aria-controls="services-dialog" aria-label="Abrir servicios de reparación y mantenimiento"></button>
+            </div>
+            <div class="product-info">
+              <div><h3>Servicios</h3><p>Reparación y mantenimiento para tus equipos.</p></div>
+              <button class="round-link" type="button" data-open-services aria-label="Abrir el menú de servicios">↗</button>
+            </div>
+          </article>
+          <article class="product-card program-card" data-category="programas">
+            <div class="product-art product-art-program">
+              <button class="program-window" id="open-programs-folder" type="button" aria-haspopup="dialog" aria-controls="programs-dialog" aria-label="Abrir carpeta de programas">
+                <span class="program-window-bar" aria-hidden="true"><i></i><i></i><i></i></span>
+                <div class="program-mark">
+                  <img src="assets/logo.png" alt="" />
+                </div>
+                <span class="program-window-caption">PROGRAMAS</span>
+              </button>
+              <span class="art-index">05 / 06</span>
+            </div>
+            <div class="product-info program-info">
+              <div><h3>PROGRAMAS</h3><p>Abre la carpeta para ver las aplicaciones disponibles.</p></div>
+              <button class="program-folder-open" type="button" aria-haspopup="dialog" aria-controls="programs-dialog">Abrir <span aria-hidden="true">↗</span></button>
+            </div>
+          </article>
+          <article class="product-card game-product-card" data-category="juegos">
+            <div class="product-art product-art-game">
+              <img class="sheep-game-cover" src="assets/wallpapers/sheep-gamer.gif" alt="Sheep Store en su juego de carrera" loading="lazy" decoding="async" />
+              <span class="art-index">06 / 06</span>
+              <button class="product-art-action" type="button" data-open-game-store aria-label="Abrir la tienda de juegos Sheep Store"></button>
+            </div>
+            <div class="product-info">
+              <div><h3>Sheep Game</h3><p>Un mini juego para poner a prueba tus reflejos.</p></div>
+              <button class="round-link" type="button" data-open-game-store aria-label="Abrir la tienda de juegos Sheep Store">▶</button>
+            </div>
+          </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="wallpapers-section" id="fondos">
+        <div class="wallpapers-stickers" aria-hidden="true">
+          <img class="wallpapers-sticker wallpapers-snowman" src="assets/christmas-stickers/wallpaper-snowman.png?v=20261209-refined" alt="" />
+          <img class="wallpapers-sticker wallpapers-elf" src="assets/christmas-stickers/wallpaper-elf.png?v=20261209-refined" alt="" />
+        </div>
+        <div class="section wallpapers-inner">
+          <div class="section-heading wallpapers-heading">
+            <div>
+              <p class="eyebrow">Descargas gratuitas</p>
+              <h2>Un fondo nuevo.<br />Un poco más <span>Sheep.</span></h2>
+            </div>
+            <p class="section-intro">
+              Lleva Sheep Store contigo. Descarga gratis tu diseño favorito
+              para computadora o celular.
+            </p>
+          </div>
+          <div class="wallpaper-gallery" id="wallpaper-gallery">
+            <div class="wallpaper-main" role="group" tabindex="0" aria-label="Vista previa del fondo de pantalla">
+              <img
+                class="wallpaper-main-image"
+                id="wallpaper-main-image"
+                src="assets/wallpapers/sheep-gamer.gif"
+                alt="Animación de Sheep Store jugando en una computadora"
+                decoding="async"
+              />
+              <div class="wallpaper-main-shade" aria-hidden="true"></div>
+              <button class="wallpaper-arrow wallpaper-arrow-previous" type="button" aria-label="Mostrar el fondo anterior">‹</button>
+              <button class="wallpaper-arrow wallpaper-arrow-next" type="button" aria-label="Mostrar el siguiente fondo">›</button>
+              <div class="wallpaper-main-info" aria-live="polite">
+                <div>
+                  <p class="wallpaper-main-count" id="wallpaper-main-count">FONDO 01 / 28</p>
+                  <h3 id="wallpaper-main-title">Sheep Gamer</h3>
+                  <p id="wallpaper-main-description">Fondo animado · GIF</p>
+                </div>
+                <a
+                  class="wallpaper-main-download"
+                  id="wallpaper-main-download"
+                  href="assets/wallpapers/sheep-gamer.gif"
+                  download="sheep-store-gamer.gif"
+                  aria-label="Descargar fondo Sheep Gamer"
+                >↓ <span>Descargar</span></a>
+              </div>
+            </div>
+            <div class="wallpaper-strip" role="group" aria-label="Elige un fondo de pantalla">
+              <button class="wallpaper-thumb is-active" type="button" data-wallpaper-thumb data-src="assets/wallpapers/sheep-gamer.gif" data-alt="Animación de Sheep Store jugando en una computadora" data-title="Sheep Gamer" data-description="Fondo animado · GIF" data-download="sheep-store-gamer.gif" aria-pressed="true" aria-label="Mostrar fondo Sheep Gamer">
+                <img src="assets/wallpapers/sheep-gamer.gif" alt="" loading="lazy" decoding="async" /><span>Sheep Gamer</span>
+              </button>
+              <button class="wallpaper-thumb" type="button" data-wallpaper-thumb data-src="assets/wallpapers/sheep-neon.png" data-alt="Logo de Sheep Store con luces neón cian y violetas" data-title="Neón" data-description="Vibrante y futurista" data-download="sheep-store-neon.png" aria-pressed="false" aria-label="Mostrar fondo Neón">
+                <img src="assets/wallpapers/sheep-neon.png" alt="" loading="lazy" decoding="async" /><span>Neón</span>
+              </button>
+              <button class="wallpaper-thumb" type="button" data-wallpaper-thumb data-src="assets/wallpapers/sheep-gold.jpg" data-alt="Logo de Sheep Store en dorado sobre fondo negro" data-title="Dorado" data-description="Un toque elegante" data-download="sheep-store-dorado.jpg" aria-pressed="false" aria-label="Mostrar fondo Dorado">
+                <img src="assets/wallpapers/sheep-gold.jpg" alt="" loading="lazy" decoding="async" /><span>Dorado</span>
+              </button>
+              <button class="wallpaper-thumb" type="button" data-wallpaper-thumb data-src="assets/wallpapers/sheep-dark.png" data-alt="Logo de Sheep Store en un fondo oscuro con patrón tecnológico sutil" data-title="Oscuro" data-description="Discreto y minimalista" data-download="sheep-store-oscuro.png" aria-pressed="false" aria-label="Mostrar fondo Oscuro">
+                <img src="assets/wallpapers/sheep-dark.png" alt="" loading="lazy" decoding="async" /><span>Oscuro</span>
+              </button>
+              <button class="wallpaper-thumb" type="button" data-wallpaper-thumb data-src="assets/wallpapers/sheep-neon-tech.png" data-alt="Logo de Sheep Store con iluminación neón estilo gamer" data-title="Gamer" data-description="Color y energía" data-download="sheep-store-gamer.png" aria-pressed="false" aria-label="Mostrar fondo Gamer">
+                <img src="assets/wallpapers/sheep-neon-tech.png" alt="" loading="lazy" decoding="async" /><span>Gamer</span>
+              </button>
+              <button class="wallpaper-thumb" type="button" data-wallpaper-thumb data-src="assets/wallpapers/sheep-circuit.png" data-alt="Logo de Sheep Store rodeado de circuitos y detalles tecnológicos" data-title="Circuitos" data-description="Inspiración tecnológica" data-download="sheep-store-circuitos.png" aria-pressed="false" aria-label="Mostrar fondo Circuitos">
+                <img src="assets/wallpapers/sheep-circuit.png" alt="" loading="lazy" decoding="async" /><span>Circuitos</span>
+              </button>
+              <button class="wallpaper-thumb" type="button" data-wallpaper-thumb data-src="assets/wallpapers/sheep-monochrome.png" data-alt="Logo blanco de Sheep Store sobre fondo negro" data-title="Monocromo" data-description="Negro, blanco y Sheep" data-download="sheep-store-monocromo.png" aria-pressed="false" aria-label="Mostrar fondo Monocromo">
+                <img src="assets/wallpapers/sheep-monochrome.png" alt="" loading="lazy" decoding="async" /><span>Monocromo</span>
+              </button>
+              <button class="wallpaper-thumb" type="button" data-wallpaper-thumb data-src="assets/wallpapers/sheep-wallpaper-08.jpeg" data-alt="Oveja tecnológica en blanco y negro sobre un paisaje cósmico" data-title="Oveja cósmica monocromo" data-description="Una oveja tecnológica entre estrellas" data-download="sheep-oveja-cosmica-monocromo.jpeg" aria-pressed="false" aria-label="Mostrar fondo Oveja cósmica monocromo">
+                <img src="assets/wallpapers/sheep-wallpaper-08.jpeg" alt="" loading="lazy" decoding="async" /><span>Oveja cósmica</span>
+              </button>
+              <button class="wallpaper-thumb" type="button" data-wallpaper-thumb data-src="assets/wallpapers/sheep-wallpaper-09.jpeg" data-alt="Emblema de Sheep Store en blanco y negro con circuitos" data-title="Emblema monocromo" data-description="Minimalista y tecnológico" data-download="sheep-emblema-monocromo.jpeg" aria-pressed="false" aria-label="Mostrar fondo Emblema monocromo">
+                <img src="assets/wallpapers/sheep-wallpaper-09.jpeg" alt="" loading="lazy" decoding="async" /><span>Emblema mono</span>
+              </button>
+              <button class="wallpaper-thumb" type="button" data-wallpaper-thumb data-src="assets/wallpapers/sheep-wallpaper-10.jpg" data-alt="Oveja tecnológica azul en un universo de circuitos y planetas" data-title="Cosmos azul" data-description="Un viaje tecnológico por el espacio" data-download="sheep-cosmos-azul.jpg" aria-pressed="false" aria-label="Mostrar fondo Cosmos azul">
+                <img src="assets/wallpapers/sheep-wallpaper-10.jpg" alt="" loading="lazy" decoding="async" /><span>Cosmos azul</span>
+              </button>
+              <button class="wallpaper-thumb" type="button" data-wallpaper-thumb data-src="assets/wallpapers/sheep-wallpaper-11.jpg" data-alt="Oveja tecnológica rodeada de luces cósmicas rosadas" data-title="Cosmos rosa" data-description="Brillo galáctico en tonos magenta" data-download="sheep-cosmos-rosa.jpg" aria-pressed="false" aria-label="Mostrar fondo Cosmos rosa">
+                <img src="assets/wallpapers/sheep-wallpaper-11.jpg" alt="" loading="lazy" decoding="async" /><span>Cosmos rosa</span>
+              </button>
+              <button class="wallpaper-thumb" type="button" data-wallpaper-thumb data-src="assets/wallpapers/sheep-wallpaper-12.jpg" data-alt="Insignia Cybersecurity for Women con la oveja de Sheep Store" data-title="Defensora digital" data-description="Una insignia de ciberseguridad para mujeres" data-download="sheep-defensora-digital.jpg" aria-pressed="false" aria-label="Mostrar fondo Defensora digital">
+                <img src="assets/wallpapers/sheep-wallpaper-12.jpg" alt="" loading="lazy" decoding="async" /><span>Defensora digital</span>
+              </button>
+              <button class="wallpaper-thumb" type="button" data-wallpaper-thumb data-src="assets/wallpapers/sheep-wallpaper-13.jpg" data-alt="Medallón tecnológico verde y dorado con una oveja" data-title="Medallón esmeralda" data-description="Detalles dorados sobre un cosmos verde" data-download="sheep-medallon-esmeralda.jpg" aria-pressed="false" aria-label="Mostrar fondo Medallón esmeralda">
+                <img src="assets/wallpapers/sheep-wallpaper-13.jpg" alt="" loading="lazy" decoding="async" /><span>Esmeralda</span>
+              </button>
+              <button class="wallpaper-thumb" type="button" data-wallpaper-thumb data-src="assets/wallpapers/sheep-wallpaper-14.jpg" data-alt="Insignia luminosa de ciberseguridad con oveja en tonos violeta y cian" data-title="Mujeres en ciber" data-description="Ciberseguridad con estilo neón" data-download="sheep-mujeres-en-ciber.jpg" aria-pressed="false" aria-label="Mostrar fondo Mujeres en ciber">
+                <img src="assets/wallpapers/sheep-wallpaper-14.jpg" alt="" loading="lazy" decoding="async" /><span>Mujeres en ciber</span>
+              </button>
+              <button class="wallpaper-thumb" type="button" data-wallpaper-thumb data-src="assets/wallpapers/sheep-wallpaper-15.jpg" data-alt="Insignia metálica plateada con la oveja tecnológica" data-title="Insignia plateada" data-description="Acabado metálico y luz azul" data-download="sheep-insignia-plateada.jpg" aria-pressed="false" aria-label="Mostrar fondo Insignia plateada">
+                <img src="assets/wallpapers/sheep-wallpaper-15.jpg" alt="" loading="lazy" decoding="async" /><span>Insignia plata</span>
+              </button>
+              <button class="wallpaper-thumb" type="button" data-wallpaper-thumb data-src="assets/wallpapers/sheep-wallpaper-16.jpg" data-alt="Insignia de ciberseguridad en tonos dorados y cobrizos" data-title="Insignia cobre" data-description="Reflejos cálidos con estilo tecnológico" data-download="sheep-insignia-cobre.jpg" aria-pressed="false" aria-label="Mostrar fondo Insignia cobre">
+                <img src="assets/wallpapers/sheep-wallpaper-16.jpg" alt="" loading="lazy" decoding="async" /><span>Insignia cobre</span>
+              </button>
+              <button class="wallpaper-thumb" type="button" data-wallpaper-thumb data-src="assets/wallpapers/sheep-wallpaper-17.jpg" data-alt="Panel de datos azul con gráficos y una oveja central" data-title="Neural Insights" data-description="Datos y gráficos con identidad Sheep Store" data-download="sheep-neural-insights.jpg" aria-pressed="false" aria-label="Mostrar fondo Neural Insights">
+                <img src="assets/wallpapers/sheep-wallpaper-17.jpg" alt="" loading="lazy" decoding="async" /><span>Neural Insights</span>
+              </button>
+              <button class="wallpaper-thumb" type="button" data-wallpaper-thumb data-src="assets/wallpapers/sheep-wallpaper-18.jpg" data-alt="Oveja de circuitos iluminada en verde" data-title="Red neuronal verde" data-description="Circuitos y destellos esmeralda" data-download="sheep-red-neuronal-verde.jpg" aria-pressed="false" aria-label="Mostrar fondo Red neuronal verde">
+                <img src="assets/wallpapers/sheep-wallpaper-18.jpg" alt="" loading="lazy" decoding="async" /><span>Red verde</span>
+              </button>
+              <button class="wallpaper-thumb" type="button" data-wallpaper-thumb data-src="assets/wallpapers/sheep-wallpaper-19.jpg" data-alt="Oveja tecnológica verde conectada con planetas y naturaleza" data-title="Cosmos natural" data-description="Tecnología, vida y universo" data-download="sheep-cosmos-natural.jpg" aria-pressed="false" aria-label="Mostrar fondo Cosmos natural">
+                <img src="assets/wallpapers/sheep-wallpaper-19.jpg" alt="" loading="lazy" decoding="async" /><span>Cosmos natural</span>
+              </button>
+              <button class="wallpaper-thumb" type="button" data-wallpaper-thumb data-src="assets/wallpapers/sheep-wallpaper-20.jpg" data-alt="Oveja pixel art rodeada de planetas y estrellas" data-title="Oveja pixel" data-description="Aventura retro entre galaxias" data-download="sheep-oveja-pixel.jpg" aria-pressed="false" aria-label="Mostrar fondo Oveja pixel">
+                <img src="assets/wallpapers/sheep-wallpaper-20.jpg" alt="" loading="lazy" decoding="async" /><span>Oveja pixel</span>
+              </button>
+              <button class="wallpaper-thumb" type="button" data-wallpaper-thumb data-src="assets/wallpapers/sheep-wallpaper-21.jpeg" data-alt="Oveja luminosa en un universo gamer de neón" data-title="Gamer galáctico" data-description="Luces de neón y energía gamer" data-download="sheep-gamer-galactico.jpeg" aria-pressed="false" aria-label="Mostrar fondo Gamer galáctico">
+                <img src="assets/wallpapers/sheep-wallpaper-21.jpeg" alt="" loading="lazy" decoding="async" /><span>Gamer galáctico</span>
+              </button>
+              <button class="wallpaper-thumb" type="button" data-wallpaper-thumb data-src="assets/wallpapers/sheep-wallpaper-22.jpeg" data-alt="Oveja blanca y azul en un remolino de galaxias" data-title="Galaxia azul" data-description="Un brillo azul entre las estrellas" data-download="sheep-galaxia-azul.jpeg" aria-pressed="false" aria-label="Mostrar fondo Galaxia azul">
+                <img src="assets/wallpapers/sheep-wallpaper-22.jpeg" alt="" loading="lazy" decoding="async" /><span>Galaxia azul</span>
+              </button>
+              <button class="wallpaper-thumb" type="button" data-wallpaper-thumb data-src="assets/wallpapers/sheep-wallpaper-23.jpeg" data-alt="Panel de análisis con gráficos azules y la oveja de Sheep Store" data-title="Centro de datos" data-description="Visualización futurista de datos" data-download="sheep-centro-de-datos.jpeg" aria-pressed="false" aria-label="Mostrar fondo Centro de datos">
+                <img src="assets/wallpapers/sheep-wallpaper-23.jpeg" alt="" loading="lazy" decoding="async" /><span>Centro de datos</span>
+              </button>
+              <button class="wallpaper-thumb" type="button" data-wallpaper-thumb data-src="assets/wallpapers/sheep-wallpaper-24.jpeg" data-alt="Oveja steampunk rodeada de engranajes dorados" data-title="Steampunk dorado" data-description="Engranajes, cobre y luz cálida" data-download="sheep-steampunk-dorado.jpeg" aria-pressed="false" aria-label="Mostrar fondo Steampunk dorado">
+                <img src="assets/wallpapers/sheep-wallpaper-24.jpeg" alt="" loading="lazy" decoding="async" /><span>Steampunk dorado</span>
+              </button>
+              <button class="wallpaper-thumb" type="button" data-wallpaper-thumb data-src="assets/wallpapers/sheep-wallpaper-25.jpeg" data-alt="Oveja tecnológica conectada a una red azul y violeta" data-title="Red conectada" data-description="Circuitos y conexiones luminosas" data-download="sheep-red-conectada.jpeg" aria-pressed="false" aria-label="Mostrar fondo Red conectada">
+                <img src="assets/wallpapers/sheep-wallpaper-25.jpeg" alt="" loading="lazy" decoding="async" /><span>Red conectada</span>
+              </button>
+              <button class="wallpaper-thumb" type="button" data-wallpaper-thumb data-src="assets/wallpapers/sheep-wallpaper-26.jpeg" data-alt="Emblema oscuro de ciberseguridad con escudos y una oveja" data-title="Escudo cibernético" data-description="Protección digital en tonos azules" data-download="sheep-escudo-cibernetico.jpeg" aria-pressed="false" aria-label="Mostrar fondo Escudo cibernético">
+                <img src="assets/wallpapers/sheep-wallpaper-26.jpeg" alt="" loading="lazy" decoding="async" /><span>Escudo cibernético</span>
+              </button>
+              <button class="wallpaper-thumb" type="button" data-wallpaper-thumb data-src="assets/wallpapers/sheep-wallpaper-27.jpeg" data-alt="Oveja cósmica rodeada de planetas y luces doradas" data-title="Cosmos dorado" data-description="Una galaxia cálida y luminosa" data-download="sheep-cosmos-dorado.jpeg" aria-pressed="false" aria-label="Mostrar fondo Cosmos dorado">
+                <img src="assets/wallpapers/sheep-wallpaper-27.jpeg" alt="" loading="lazy" decoding="async" /><span>Cosmos dorado</span>
+              </button>
+              <button class="wallpaper-thumb" type="button" data-wallpaper-thumb data-src="assets/wallpapers/sheep-wallpaper-28.jpeg" data-alt="Oveja mágica en un paisaje cósmico navideño iluminado" data-title="Navidad cósmica" data-description="Estrellas, nieve y espíritu festivo" data-download="sheep-navidad-cosmica.jpeg" aria-pressed="false" aria-label="Mostrar fondo Navidad cósmica">
+                <img src="assets/wallpapers/sheep-wallpaper-28.jpeg" alt="" loading="lazy" decoding="async" /><span>Navidad cósmica</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="services-section" id="servicios">
+        <div class="section services-inner">
+          <div class="services-copy">
+            <p class="eyebrow">Reparación y cuidado integral</p>
+            <h2>Servicios<br />para que <span>siga dando lo mejor.</span></h2>
+            <p>
+              Te ayudamos con reparaciones y mantenimiento preventivo. Cuéntanos
+              qué necesita tu equipo y un asesor te orientará.
+            </p>
+            <div class="services-actions">
+              <button class="button button-light" type="button" data-open-services data-service-view="repair">Solicitar reparación <span aria-hidden="true">↗</span></button>
+              <button class="button button-light" type="button" data-open-services data-service-view="maintenance">Ver mantenimiento <span aria-hidden="true">↗</span></button>
+              <a class="button button-light" href="assets/docs/mantenimiento-sheep-store.pdf" target="_blank" rel="noopener noreferrer">Descargar PDF <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <div class="service-list">
+            <article class="service-item">
+              <span class="service-number">01</span>
+              <div><h3>Diagnóstico y pruebas</h3><p>Revisamos encendido, pantalla, teclado, puertos, conectividad, batería, almacenamiento y temperaturas.</p></div>
+              <span class="service-arrow" aria-hidden="true">↗</span>
+            </article>
+            <article class="service-item">
+              <span class="service-number">02</span>
+              <div><h3>Limpieza interna y externa</h3><p>Limpieza cuidadosa de componentes, ventiladores, disipadores, pantalla, teclado, puertos y carcasa.</p></div>
+              <span class="service-arrow" aria-hidden="true">↗</span>
+            </article>
+            <article class="service-item">
+              <span class="service-number">03</span>
+              <div><h3>Refrigeración y sistema</h3><p>Revisión del sistema térmico y optimización de archivos, inicio, actualizaciones y controladores.</p></div>
+              <span class="service-arrow" aria-hidden="true">↗</span>
+            </article>
+            <article class="service-item">
+              <span class="service-number">04</span>
+              <div><h3>Ensamblaje y verificación final</h3><p>Volvemos a comprobar las funciones principales y el rendimiento general del equipo.</p></div>
+              <span class="service-arrow" aria-hidden="true">↗</span>
+            </article>
+          </div>
+          <p class="service-disclaimer">
+            El procedimiento se adapta al modelo y a su arquitectura. La renovación
+            de pasta térmica o thermal pads se realiza cuando corresponde; los
+            repuestos y reparaciones se cotizan por separado.
+          </p>
+        </div>
+      </section>
+
+      <section class="about-section section" id="nosotros">
+        <div class="about-mark">
+          <img class="about-image" src="assets/sheep-store-workspace.jpeg" alt="Espacio de trabajo tecnológico con varias pantallas y el logo de la oveja Sheep Store" loading="lazy" decoding="async" />
+          <span class="about-cross" aria-hidden="true">✳</span><span class="about-word" aria-hidden="true">SHEEP<br />STORE</span>
+        </div>
+        <div class="about-copy">
+          <p class="eyebrow">Una forma más humana de conectar</p>
+          <h2>La buena tecnología<br />se siente <span>cercana.</span></h2>
+          <p>
+            Creemos que elegir tecnología no debería ser complicado. Por eso
+            combinamos una selección cuidada con atención cercana: para que
+            encuentres justo lo que necesitas, sin ruido.
+          </p>
+          <a class="text-link dark-link" href="#soluciones">Así trabajamos <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+
+      <section class="contact-section" id="contacto">
+        <div class="section contact-inner">
+          <div class="contact-copy">
+            <p class="eyebrow">Estamos para ayudarte</p>
+            <h2>Contáctanos.<br /><span>Hablemos de tecnología.</span></h2>
+            <p>¿Buscas un equipo, un servicio o simplemente tienes una consulta? Escríbenos o llámanos.</p>
+          </div>
+          <div class="contact-options">
+            <a class="contact-option" href="mailto:ovejanegraservices@gmail.com">
+              <span class="contact-icon" aria-hidden="true">@</span>
+              <span><small>ESCRÍBENOS</small><strong>ovejanegraservices@gmail.com</strong></span>
+              <span class="contact-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="contact-option" href="https://wa.me/51978561560" target="_blank" rel="noopener noreferrer" aria-label="Escríbenos por WhatsApp al +51 978 561 560">
+              <span class="contact-icon contact-whatsapp-icon" aria-hidden="true">
+                <svg viewBox="0 0 32 32" focusable="false">
+                  <path d="M16 3.2A12.6 12.6 0 0 0 5.2 22.3L3.5 28.6l6.5-1.7A12.6 12.6 0 1 0 16 3.2Zm0 22.8a10.2 10.2 0 0 1-5.2-1.4l-.4-.2-3.8 1 1-3.7-.3-.4A10.2 10.2 0 1 1 16 26Zm5.6-7.6c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2-.8 1-.9 1.2-.3.2-.6.1a8.3 8.3 0 0 1-2.4-1.5 9.2 9.2 0 0 1-1.7-2.1c-.2-.3 0-.5.2-.6l.5-.6.3-.5c.1-.2 0-.4 0-.6l-.9-2.2c-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.4 1 2.8 1.2 3 .2.4.4.7a11 11 0 0 0 4.3 3.8c.6.2 1.1.4 1.5.5.6.2 1.2.2 1.7.1.5-.1 1.8-.7 2.1-1.4.3-.7.3-1.2.2-1.4s-.3-.2-.6-.4Z" fill="currentColor"/>
+                </svg>
+              </span>
+              <span><small>WHATSAPP</small><strong>+51 978 561 560</strong></span>
+              <span class="contact-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="contact-option" href="#inicio" aria-label="Registro de la empresa: RUC 10749414443">
+              <span class="contact-icon contact-company-icon" aria-hidden="true">
+                <svg viewBox="0 0 32 32" focusable="false">
+                  <path d="M4 26.5V9.2h7.8V5.5h8.4v3.7H28v17.3H4Zm2.8-2.8h18.4v-11H6.8v11Zm2.8-2.8h3.2v-3.2H9.6v3.2Zm7.6 0h3.2v-3.2h-3.2v3.2Zm-7.6-7.2h3.2V9.9H9.6v3.2Zm7.6 0h3.2V9.9h-3.2v3.2Z" fill="currentColor"/>
+                </svg>
+              </span>
+              <span><small>RUC</small><strong>10749414443</strong></span>
+              <span class="contact-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="closing-section" id="soluciones">
+        <div class="closing-orb" aria-hidden="true"></div>
+        <div class="holiday-garland holiday-garland-closing" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span>
+        </div>
+        <div class="closing-dog-scene" aria-hidden="true">
+          <img src="assets/christmas-stickers/doghouse-christmas.png" alt="" />
+          <img class="closing-dog-tail" src="assets/christmas-stickers/dog-tail.png" alt="" />
+        </div>
+        <p class="eyebrow">Tu próximo paso empieza aquí</p>
+        <h2>¿Listo para llevar<br />tus ideas <span>más lejos?</span></h2>
+        <p>Explora nuestras soluciones y encuentra la tecnología que va contigo.</p>
+        <a class="button button-primary" href="#catalogo">Encuentra tu solución <span aria-hidden="true">↗</span></a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="brand footer-brand">
+        <div class="footer-brand-main">
+          <button class="brand-game-trigger" type="button" data-game-launch aria-label="Escuchar el balido y jugar con Sheep Store" title="Juega con Sheep Store">
+            <img class="brand-mark" src="assets/sheep-christmas.png" alt="" />
+          </button>
+          <a class="brand-home" href="#inicio" aria-label="Sheep Store, volver al inicio">
+            <span class="brand-name">sheep<span>store</span></span>
+          </a>
+        </div>
+        <small class="footer-ruc">RUC: 10749414443</small>
+      </div>
+      <p>Tecnología con propósito. Hecha para ti.</p>
+      <a class="footer-top" href="#inicio">Volver arriba ↑</a>
+      <a class="footer-contact" href="#contacto">Contáctanos</a>
+      <span class="footer-copy">© <span id="current-year"></span> Sheep Store</span>
+    </footer>
+
+    <span class="catalog-elf" aria-hidden="true"><span class="catalog-elf-sprite"></span></span>
+    <span class="visually-hidden game-launch-status" id="game-launch-status" role="status" aria-live="polite"></span>
+    <dialog class="sheep-game-dialog" id="sheep-game" aria-labelledby="sheep-game-title">
+      <div class="sheep-game-panel">
+        <div class="sheep-game-header">
+          <div>
+            <p class="eyebrow">Sheep Store arcade</p>
+            <h2 id="sheep-game-title">¡Corre, ovejita!</h2>
+          </div>
+          <button class="sheep-game-close" type="button" aria-label="Cerrar juego">×</button>
+        </div>
+        <p class="sheep-game-instructions">Pulsa espacio, ↑, «Saltar» o toca cualquier zona vacía para brincar los equipos.</p>
+        <div class="sheep-game-screen">
+          <canvas id="sheep-game-canvas" width="900" height="320" tabindex="0" role="img" aria-label="Juego de carrera: pulsa espacio o flecha arriba para que la oveja salte equipos"></canvas>
+        </div>
+        <button class="sheep-game-jump" id="sheep-game-jump" type="button" aria-label="Saltar">↑ <span>Saltar</span></button>
+        <div class="sheep-game-footer">
+          <p id="sheep-game-status" aria-live="polite">¡A correr!</p>
+          <p class="sheep-game-score">Puntos: <span id="sheep-game-score">0</span></p>
+          <button class="sheep-game-sound-toggle" id="sheep-game-sound-toggle" type="button" aria-pressed="true" aria-label="Silenciar sonido del salto" title="Silenciar sonido del salto">♪ Sonido del salto</button>
+          <a class="sheep-game-download" href="assets/programs/SHEEP_STORE_RUN.exe" download>Descargar juego para PC <span aria-hidden="true">↓</span></a>
+          <button class="sheep-game-restart" id="sheep-game-restart" type="button" hidden>Volver a jugar</button>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="programs-dialog" id="programs-dialog" aria-labelledby="programs-dialog-title">
+      <div class="programs-panel">
+        <div class="programs-header">
+          <div>
+            <p class="eyebrow">Sheep Store / Carpeta</p>
+            <h2 id="programs-dialog-title">Programas</h2>
+          </div>
+          <button class="programs-close" type="button" aria-label="Cerrar carpeta de programas">×</button>
+        </div>
+        <p class="programs-intro">15 programas disponibles. Las descargas de terceros te llevan al sitio oficial de cada desarrollador.</p>
+        <div class="program-list">
+          <article class="program-entry">
+            <div class="program-entry-icon" aria-hidden="true"><img src="assets/logo.png" alt="" /></div>
+            <div class="program-entry-info">
+              <h3>SHEEP CENTER</h3>
+              <p>Aplicación para Windows · Sheep Store</p>
+            </div>
+            <a class="program-download" href="assets/programs/SHEEP_CENTER.exe" download="SHEEP_CENTER.exe" aria-label="Descargar SHEEP CENTER para Windows">
+              <span class="program-download-label">Descargar</span>
+              <span class="program-platform" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="M1 4.5 10 3.2v8.1H1V4.5Zm10.2-1.5L23 1v10.3H11.2V3Zm-10.2 9.5h9v8.2L1 19v-6.5Zm10.2 0H23v10.2l-11.8-1.7v-8.5Z" fill="currentColor"/>
+                </svg>
+                <span>Windows</span>
+              </span>
+            </a>
+          </article>
+          <article class="program-entry">
+            <div class="program-entry-icon" aria-hidden="true"><img src="assets/program-logos/battle-net.svg" alt="" /></div>
+            <div class="program-entry-info"><h3>Battle.net</h3><p>Launcher de Blizzard Entertainment</p></div>
+            <a class="program-download" href="https://download.battle.net/en-us/desktop" target="_blank" rel="noopener noreferrer" aria-label="Descargar Battle.net desde el sitio oficial">
+              <span class="program-download-label">Descargar</span><span class="program-platform" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M1 4.5 10 3.2v8.1H1V4.5Zm10.2-1.5L23 1v10.3H11.2V3Zm-10.2 9.5h9v8.2L1 19v-6.5Zm10.2 0H23v10.2l-11.8-1.7v-8.5Z" fill="currentColor"/></svg><span>Windows</span></span>
+            </a>
+          </article>
+          <article class="program-entry">
+            <div class="program-entry-icon" aria-hidden="true"><img src="assets/program-logos/brave.svg" alt="" /></div>
+            <div class="program-entry-info"><h3>Brave</h3><p>Navegador web</p></div>
+            <a class="program-download" href="https://brave.com/download/" target="_blank" rel="noopener noreferrer" aria-label="Descargar Brave desde el sitio oficial">
+              <span class="program-download-label">Descargar</span><span class="program-platform" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M1 4.5 10 3.2v8.1H1V4.5Zm10.2-1.5L23 1v10.3H11.2V3Zm-10.2 9.5h9v8.2L1 19v-6.5Zm10.2 0H23v10.2l-11.8-1.7v-8.5Z" fill="currentColor"/></svg><span>Windows</span></span>
+            </a>
+          </article>
+          <article class="program-entry">
+            <div class="program-entry-icon" aria-hidden="true"><img src="assets/program-logos/chrome.svg" alt="" /></div>
+            <div class="program-entry-info"><h3>Google Chrome</h3><p>Navegador web</p></div>
+            <a class="program-download" href="https://www.google.com/chrome/" target="_blank" rel="noopener noreferrer" aria-label="Descargar Google Chrome desde el sitio oficial">
+              <span class="program-download-label">Descargar</span><span class="program-platform" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M1 4.5 10 3.2v8.1H1V4.5Zm10.2-1.5L23 1v10.3H11.2V3Zm-10.2 9.5h9v8.2L1 19v-6.5Zm10.2 0H23v10.2l-11.8-1.7v-8.5Z" fill="currentColor"/></svg><span>Windows</span></span>
+            </a>
+          </article>
+          <article class="program-entry">
+            <div class="program-entry-icon" aria-hidden="true"><img src="assets/program-logos/duckduckgo.svg" alt="" /></div>
+            <div class="program-entry-info"><h3>DuckDuckGo</h3><p>Navegador privado</p></div>
+            <a class="program-download" href="https://duckduckgo.com/app" target="_blank" rel="noopener noreferrer" aria-label="Descargar DuckDuckGo desde el sitio oficial">
+              <span class="program-download-label">Descargar</span><span class="program-platform" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M1 4.5 10 3.2v8.1H1V4.5Zm10.2-1.5L23 1v10.3H11.2V3Zm-10.2 9.5h9v8.2L1 19v-6.5Zm10.2 0H23v10.2l-11.8-1.7v-8.5Z" fill="currentColor"/></svg><span>Windows</span></span>
+            </a>
+          </article>
+          <article class="program-entry">
+            <div class="program-entry-icon" aria-hidden="true"><img src="assets/program-logos/epic-games.svg" alt="" /></div>
+            <div class="program-entry-info"><h3>Epic Games Launcher</h3><p>Juegos y tienda digital</p></div>
+            <a class="program-download" href="https://store.epicgames.com/en-US/download" target="_blank" rel="noopener noreferrer" aria-label="Descargar Epic Games Launcher desde el sitio oficial">
+              <span class="program-download-label">Descargar</span><span class="program-platform" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M1 4.5 10 3.2v8.1H1V4.5Zm10.2-1.5L23 1v10.3H11.2V3Zm-10.2 9.5h9v8.2L1 19v-6.5Zm10.2 0H23v10.2l-11.8-1.7v-8.5Z" fill="currentColor"/></svg><span>Windows</span></span>
+            </a>
+          </article>
+          <article class="program-entry">
+            <div class="program-entry-icon" aria-hidden="true"><img src="assets/program-logos/firefox.svg" alt="" /></div>
+            <div class="program-entry-info"><h3>Mozilla Firefox</h3><p>Navegador web</p></div>
+            <a class="program-download" href="https://www.mozilla.org/firefox/new/" target="_blank" rel="noopener noreferrer" aria-label="Descargar Mozilla Firefox desde el sitio oficial">
+              <span class="program-download-label">Descargar</span><span class="program-platform" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M1 4.5 10 3.2v8.1H1V4.5Zm10.2-1.5L23 1v10.3H11.2V3Zm-10.2 9.5h9v8.2L1 19v-6.5Zm10.2 0H23v10.2l-11.8-1.7v-8.5Z" fill="currentColor"/></svg><span>Windows</span></span>
+            </a>
+          </article>
+          <article class="program-entry">
+            <div class="program-entry-icon" aria-hidden="true"><img src="assets/program-logos/opera-gx.svg" alt="" /></div>
+            <div class="program-entry-info"><h3>Opera GX</h3><p>Navegador para gaming</p></div>
+            <a class="program-download" href="https://www.opera.com/gx" target="_blank" rel="noopener noreferrer" aria-label="Descargar Opera GX desde el sitio oficial">
+              <span class="program-download-label">Descargar</span><span class="program-platform" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M1 4.5 10 3.2v8.1H1V4.5Zm10.2-1.5L23 1v10.3H11.2V3Zm-10.2 9.5h9v8.2L1 19v-6.5Zm10.2 0H23v10.2l-11.8-1.7v-8.5Z" fill="currentColor"/></svg><span>Windows</span></span>
+            </a>
+          </article>
+          <article class="program-entry">
+            <div class="program-entry-icon" aria-hidden="true"><img src="assets/program-logos/opera.svg" alt="" /></div>
+            <div class="program-entry-info"><h3>Opera</h3><p>Navegador web</p></div>
+            <a class="program-download" href="https://www.opera.com/download" target="_blank" rel="noopener noreferrer" aria-label="Descargar Opera desde el sitio oficial">
+              <span class="program-download-label">Descargar</span><span class="program-platform" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M1 4.5 10 3.2v8.1H1V4.5Zm10.2-1.5L23 1v10.3H11.2V3Zm-10.2 9.5h9v8.2L1 19v-6.5Zm10.2 0H23v10.2l-11.8-1.7v-8.5Z" fill="currentColor"/></svg><span>Windows</span></span>
+            </a>
+          </article>
+          <article class="program-entry">
+            <div class="program-entry-icon" aria-hidden="true"><img src="assets/program-logos/pale-moon.ico" alt="" /></div>
+            <div class="program-entry-info"><h3>Pale Moon</h3><p>Navegador web</p></div>
+            <a class="program-download" href="https://www.palemoon.org/download.shtml" target="_blank" rel="noopener noreferrer" aria-label="Descargar Pale Moon desde el sitio oficial">
+              <span class="program-download-label">Descargar</span><span class="program-platform" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M1 4.5 10 3.2v8.1H1V4.5Zm10.2-1.5L23 1v10.3H11.2V3Zm-10.2 9.5h9v8.2L1 19v-6.5Zm10.2 0H23v10.2l-11.8-1.7v-8.5Z" fill="currentColor"/></svg><span>Windows</span></span>
+            </a>
+          </article>
+          <article class="program-entry">
+            <div class="program-entry-icon" aria-hidden="true"><img src="assets/program-logos/gunbound-peru.png" alt="" /></div>
+            <div class="program-entry-info"><h3>GunBound Perú</h3><p>Sitio oficial del editor Softnyx</p></div>
+            <a class="program-download" href="https://www.softnyx.com/" target="_blank" rel="noopener noreferrer" aria-label="Visitar el sitio oficial de Softnyx para GunBound Perú">
+              <span class="program-download-label">Visitar</span><span class="program-platform program-publisher" aria-hidden="true"><span>Softnyx ↗</span></span>
+            </a>
+          </article>
+          <article class="program-entry">
+            <div class="program-entry-icon" aria-hidden="true"><img src="assets/program-logos/spotify.svg" alt="" /></div>
+            <div class="program-entry-info"><h3>Spotify</h3><p>Música y podcasts</p></div>
+            <a class="program-download" href="https://www.spotify.com/download/windows/" target="_blank" rel="noopener noreferrer" aria-label="Descargar Spotify desde el sitio oficial">
+              <span class="program-download-label">Descargar</span><span class="program-platform" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M1 4.5 10 3.2v8.1H1V4.5Zm10.2-1.5L23 1v10.3H11.2V3Zm-10.2 9.5h9v8.2L1 19v-6.5Zm10.2 0H23v10.2l-11.8-1.7v-8.5Z" fill="currentColor"/></svg><span>Windows</span></span>
+            </a>
+          </article>
+          <article class="program-entry">
+            <div class="program-entry-icon" aria-hidden="true"><img src="assets/program-logos/steam.svg" alt="" /></div>
+            <div class="program-entry-info"><h3>Steam</h3><p>Plataforma de juegos</p></div>
+            <a class="program-download" href="https://store.steampowered.com/about/" target="_blank" rel="noopener noreferrer" aria-label="Descargar Steam desde el sitio oficial">
+              <span class="program-download-label">Descargar</span><span class="program-platform" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M1 4.5 10 3.2v8.1H1V4.5Zm10.2-1.5L23 1v10.3H11.2V3Zm-10.2 9.5h9v8.2L1 19v-6.5Zm10.2 0H23v10.2l-11.8-1.7v-8.5Z" fill="currentColor"/></svg><span>Windows</span></span>
+            </a>
+          </article>
+          <article class="program-entry">
+            <div class="program-entry-icon" aria-hidden="true"><img src="assets/program-logos/tor-browser.svg" alt="" /></div>
+            <div class="program-entry-info"><h3>Tor Browser</h3><p>Navegador de The Tor Project</p></div>
+            <a class="program-download" href="https://www.torproject.org/download/" target="_blank" rel="noopener noreferrer" aria-label="Descargar Tor Browser desde el sitio oficial">
+              <span class="program-download-label">Descargar</span><span class="program-platform" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M1 4.5 10 3.2v8.1H1V4.5Zm10.2-1.5L23 1v10.3H11.2V3Zm-10.2 9.5h9v8.2L1 19v-6.5Zm10.2 0H23v10.2l-11.8-1.7v-8.5Z" fill="currentColor"/></svg><span>Windows</span></span>
+            </a>
+          </article>
+          <article class="program-entry">
+            <div class="program-entry-icon" aria-hidden="true"><img src="assets/program-logos/iobit.ico" alt="" /></div>
+            <div class="program-entry-info"><h3>Driver Booster</h3><p>Herramienta de actualización de drivers · IObit</p></div>
+            <a class="program-download" href="https://www.iobit.com/downloadcenter.php?product=driver-booster-free-new&amp;insur=en_db" target="_blank" rel="noopener noreferrer" aria-label="Descargar Driver Booster desde el sitio oficial de IObit">
+              <span class="program-download-label">Descargar</span><span class="program-platform" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M1 4.5 10 3.2v8.1H1V4.5Zm10.2-1.5L23 1v10.3H11.2V3Zm-10.2 9.5h9v8.2L1 19v-6.5Zm10.2 0H23v10.2l-11.8-1.7v-8.5Z" fill="currentColor"/></svg><span>Windows</span></span>
+            </a>
+          </article>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="services-dialog" id="services-dialog" aria-labelledby="services-dialog-title">
+      <div class="services-panel">
+        <div class="programs-header">
+          <div>
+            <p class="eyebrow">Sheep Store / Atención técnica</p>
+            <h2 id="services-dialog-title">Servicios</h2>
+          </div>
+          <button class="programs-close services-close" type="button" aria-label="Cerrar servicios">×</button>
+        </div>
+        <p class="programs-intro">Elige el servicio que necesita tu equipo.</p>
+        <div class="service-menu" role="group" aria-label="Tipo de servicio">
+          <button class="service-menu-button" type="button" data-service-tab="repair" aria-controls="service-repair-panel" aria-pressed="false">
+            <span>01</span><strong>Reparación</strong><span aria-hidden="true">↗</span>
+          </button>
+          <button class="service-menu-button" type="button" data-service-tab="maintenance" aria-controls="service-maintenance-panel" aria-pressed="false">
+            <span>02</span><strong>Mantenimiento</strong><span aria-hidden="true">↗</span>
+          </button>
+          <button class="service-menu-button" type="button" data-service-tab="web-development" aria-controls="service-web-development-panel" aria-pressed="false">
+            <span>03</span><strong>Desarrollo de páginas web</strong><span aria-hidden="true">↗</span>
+          </button>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="services-dialog service-detail-dialog" id="repair-dialog" aria-labelledby="repair-dialog-title">
+      <div class="services-panel">
+        <div class="programs-header">
+          <div>
+            <p class="eyebrow">Sheep Store / Atención técnica</p>
+            <h2 id="repair-dialog-title">Reparación</h2>
+          </div>
+          <button class="service-detail-back" type="button" aria-label="Volver a servicios">← Volver a servicios</button>
+        </div>
+        <section class="service-form-panel" id="service-repair-panel" aria-labelledby="service-repair-title">
+          <h3 id="service-repair-title">Cuéntanos qué le sucede</h3>
+          <p>Déjanos los detalles y un número para que un asesor pueda contactarte.</p>
+          <form class="service-request-form" id="repair-request-form">
+            <label for="repair-problem">Describe el problema</label>
+            <textarea id="repair-problem" name="problema" rows="4" required placeholder="Cuéntanos qué falla y cuándo comenzó..."></textarea>
+            <label for="repair-phone">Número de contacto <span class="required-indicator">(obligatorio)</span></label>
+            <input id="repair-phone" name="telefono" type="tel" autocomplete="tel" required placeholder="+51 999 999 999" />
+            <label for="repair-email">Correo electrónico de contacto <span class="required-indicator">(obligatorio)</span></label>
+            <input id="repair-email" name="correo_contacto" type="email" autocomplete="email" required placeholder="tu@correo.com" />
+            <button class="service-submit" type="submit">Continuar por WhatsApp <span aria-hidden="true">↗</span></button>
+          </form>
+          <p class="service-email-note">Se abrirá WhatsApp con los detalles de tu solicitud listos para enviar. Revísalos y pulsa Enviar.</p>
+        </section>
+      </div>
+    </dialog>
+    <dialog class="services-dialog service-detail-dialog" id="maintenance-dialog" aria-labelledby="maintenance-dialog-title">
+      <div class="services-panel">
+        <div class="programs-header">
+          <div>
+            <p class="eyebrow">Sheep Store / Atención técnica</p>
+            <h2 id="maintenance-dialog-title">Mantenimiento</h2>
+          </div>
+          <button class="service-detail-back" type="button" aria-label="Volver a servicios">← Volver a servicios</button>
+        </div>
+        <section class="service-form-panel" id="service-maintenance-panel" aria-labelledby="service-maintenance-title">
+          <h3 id="service-maintenance-title">Mantenimiento preventivo</h3>
+          <p>Indica por separado cuántas laptops, PC y tarjetas gráficas necesitas atender.</p>
+          <form class="service-request-form" id="maintenance-request-form">
+            <div class="maintenance-quantities">
+              <div class="maintenance-quantity-field">
+                <label for="maintenance-laptop-quantity">Laptops <span>S/ 100 c/u</span></label>
+                <input id="maintenance-laptop-quantity" name="laptops" type="number" min="0" step="1" value="0" required inputmode="numeric" />
+              </div>
+              <div class="maintenance-quantity-field">
+                <label for="maintenance-pc-quantity">PC <span>S/ 100 c/u</span></label>
+                <input id="maintenance-pc-quantity" name="pc" type="number" min="0" step="1" value="0" required inputmode="numeric" />
+              </div>
+              <div class="maintenance-quantity-field">
+                <label for="maintenance-graphics-quantity">Gráficas <span>S/ 75 c/u</span></label>
+                <input id="maintenance-graphics-quantity" name="graficas" type="number" min="0" step="1" value="0" required inputmode="numeric" />
+              </div>
+            </div>
+            <p class="maintenance-price" aria-live="polite">Total estimado: <strong id="maintenance-total">S/ 0</strong></p>
+            <label for="maintenance-phone">Número de contacto <span class="required-indicator">(obligatorio)</span></label>
+            <input id="maintenance-phone" name="telefono" type="tel" autocomplete="tel" required placeholder="+51 999 999 999" />
+            <label for="maintenance-email">Correo electrónico de contacto <span class="required-indicator">(obligatorio)</span></label>
+            <input id="maintenance-email" name="correo_contacto" type="email" autocomplete="email" required placeholder="tu@correo.com" />
+            <button class="service-submit" type="submit">Continuar por WhatsApp <span aria-hidden="true">↗</span></button>
+          </form>
+          <button class="business-maintenance-button" id="open-business-maintenance" type="button">Mantenimiento para empresas <span aria-hidden="true">↗</span></button>
+          <p class="service-email-note">Se abrirá WhatsApp con los detalles y el total estimado listos para enviar. Revísalos y pulsa Enviar.</p>
+        </section>
+      </div>
+    </dialog>
+    <dialog class="services-dialog web-development-dialog" id="web-development-dialog" aria-labelledby="service-web-development-title">
+      <div class="services-panel">
+        <div class="programs-header">
+          <div>
+            <p class="eyebrow">Sheep Store / Desarrollo web</p>
+            <h2 id="service-web-development-title">Desarrollo de páginas web</h2>
+          </div>
+          <button class="web-development-back" type="button" aria-label="Volver a servicios">← Volver a servicios</button>
+        </div>
+        <section class="service-form-panel" id="service-web-development-panel">
+          <p>Elige un paquete para conocer el precio sugerido y el plazo estimado de entrega.</p>
+          <section class="business-pricing" aria-labelledby="web-development-pricing-title">
+            <h3 id="web-development-pricing-title">Paquetes y precios sugeridos</h3>
+            <div class="business-pricing-scroll" tabindex="0" role="region" aria-label="Precios y plazos estimados de desarrollo web">
+              <table class="business-pricing-table web-development-pricing-table">
+                <thead>
+                  <tr><th scope="col">Paquete</th><th scope="col">Precio</th><th scope="col">Plazo estimado</th><th scope="col">Incluye</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">Landing page básica</th><td>S/ 550</td><td>7 días hábiles</td><td>Una página, WhatsApp, redes, contacto y diseño adaptable.</td></tr>
+                  <tr><th scope="row">Página informativa</th><td>S/ 1,100</td><td>15 días hábiles</td><td>Hasta 5 páginas o secciones, formulario, mapa, galería y SEO inicial.</td></tr>
+                  <tr><th scope="row">Web profesional</th><td>S/ 2,100</td><td>25 días hábiles</td><td>Hasta 10 páginas, catálogo, funciones ampliadas y capacitación básica.</td></tr>
+                  <tr><th scope="row">Tienda virtual</th><td>S/ 4,800</td><td>40 días hábiles</td><td>Catálogo inicial, carrito o pedidos, medios de pago acordados y administración.</td></tr>
+                  <tr><th scope="row">Web corporativa</th><td>S/ 6,500</td><td>50 días hábiles</td><td>Proyecto personalizado; alcance e integraciones definidos en una propuesta.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+          <p class="service-price-note">Precios referenciales sujetos al alcance final. Dominio, hosting y servicios externos se cotizan aparte, salvo indicación expresa.</p>
+          <form class="service-request-form" id="web-development-request-form">
+            <label for="web-development-package">Paquete de desarrollo</label>
+            <select id="web-development-package" name="paquete" required>
+              <option value="" selected disabled>Selecciona un paquete</option>
+              <option value="landing">Landing page básica</option>
+              <option value="informativa">Página informativa</option>
+              <option value="profesional">Web profesional</option>
+              <option value="tienda">Tienda virtual</option>
+              <option value="corporativa">Web corporativa</option>
+            </select>
+            <p class="business-price-quote" id="web-development-price-quote" aria-live="polite">Selecciona un paquete para ver el precio y el plazo estimado.</p>
+            <label for="web-development-phone">Número de contacto <span class="required-indicator">(obligatorio)</span></label>
+            <input id="web-development-phone" name="telefono" type="tel" autocomplete="tel" required placeholder="+51 999 999 999" />
+            <label for="web-development-email">Correo electrónico de contacto <span class="required-indicator">(obligatorio)</span></label>
+            <input id="web-development-email" name="correo_contacto" type="email" autocomplete="email" required placeholder="tu@correo.com" />
+            <button class="service-submit" type="submit">Consultar por WhatsApp <span aria-hidden="true">↗</span></button>
+          </form>
+          <p class="service-email-note">Se abrirá WhatsApp con el paquete, el precio sugerido y el plazo estimado listos para enviar.</p>
+        </section>
+      </div>
+    </dialog>
+    <dialog class="services-dialog business-maintenance-dialog" id="business-maintenance-dialog" aria-labelledby="business-maintenance-title">
+      <div class="services-panel">
+        <div class="programs-header">
+          <div>
+            <p class="eyebrow">Sheep Store / Empresas</p>
+            <h2 id="business-maintenance-title">Mantenimiento para empresas</h2>
+          </div>
+          <button class="programs-close business-maintenance-close" type="button" aria-label="Cerrar mantenimiento para empresas">×</button>
+        </div>
+        <p class="programs-intro">Conoce lo que incluye cada plan, elige la frecuencia y selecciona la cantidad de equipos para ver el precio.</p>
+        <section class="business-plans" aria-labelledby="business-plans-title">
+          <h3 id="business-plans-title">¿Qué incluye cada plan?</h3>
+          <div class="business-plan-cards">
+            <article class="business-plan-card">
+              <p class="business-plan-duration">3 meses</p>
+              <h4>Plan Trimestral</h4>
+              <ul>
+                <li>1 mantenimiento preventivo por equipo.</li>
+                <li>Limpieza interna y externa.</li>
+                <li>Limpieza de ventiladores y sistema de refrigeración.</li>
+                <li>Revisión de temperaturas.</li>
+                <li>Optimización de Windows.</li>
+                <li>Informe técnico por equipo.</li>
+              </ul>
+            </article>
+            <article class="business-plan-card">
+              <p class="business-plan-duration">6 meses</p>
+              <h4>Plan Semestral</h4>
+              <ul>
+                <li>2 mantenimientos preventivos por equipo.</li>
+                <li>Todos los servicios del plan trimestral.</li>
+                <li>Seguimiento del estado de los equipos.</li>
+              </ul>
+            </article>
+            <article class="business-plan-card">
+              <p class="business-plan-duration">12 meses</p>
+              <h4>Plan Anual</h4>
+              <ul>
+                <li>4 mantenimientos preventivos por equipo.</li>
+                <li>Todos los servicios anteriores.</li>
+                <li>Prioridad de atención técnica.</li>
+                <li>Historial técnico de los equipos.</li>
+                <li>Reporte anual del estado del parque informático.</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+        <section class="business-pricing" aria-labelledby="business-pricing-title">
+          <h3 id="business-pricing-title">Precios por cantidad de equipos</h3>
+          <div class="business-pricing-scroll" tabindex="0" role="region" aria-label="Tabla de precios por plan y cantidad de equipos">
+            <table class="business-pricing-table">
+              <thead>
+                <tr><th scope="col">Cantidad de equipos</th><th scope="col">Trimestral</th><th scope="col">Semestral</th><th scope="col">Anual</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">5 a 10 equipos</th><td>S/ 450</td><td>S/ 850</td><td>S/ 1,600</td></tr>
+                <tr><th scope="row">11 a 20 equipos</th><td>S/ 850</td><td>S/ 1,600</td><td>S/ 3,000</td></tr>
+                <tr><th scope="row">21 a 30 equipos</th><td>S/ 1,200</td><td>S/ 2,300</td><td>S/ 4,300</td></tr>
+                <tr><th scope="row">31 a 50 equipos</th><td>S/ 1,900</td><td>S/ 3,600</td><td>S/ 6,800</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <form class="service-request-form business-request-form" id="business-maintenance-form">
+          <label for="business-plan">Plan de mantenimiento</label>
+          <select id="business-plan" name="plan" required>
+            <option value="" selected disabled>Selecciona un plan</option>
+            <option value="Trimestral">Trimestral</option>
+            <option value="Semestral">Semestral</option>
+            <option value="Anual">Anual</option>
+          </select>
+          <label for="business-quantity">Cantidad de equipos (5 a 50)</label>
+          <input id="business-quantity" name="cantidad" type="number" min="5" max="50" step="1" required inputmode="numeric" placeholder="Ej.: 8" />
+          <p class="business-price-quote" id="business-price-quote" aria-live="polite">Selecciona un plan y la cantidad de equipos para ver el precio.</p>
+          <label for="business-phone">Número de contacto <span class="required-indicator">(obligatorio)</span></label>
+          <input id="business-phone" name="telefono" type="tel" autocomplete="tel" required placeholder="+51 999 999 999" />
+          <label for="business-email">Correo electrónico de contacto <span class="required-indicator">(obligatorio)</span></label>
+          <input id="business-email" name="correo_contacto" type="email" autocomplete="email" required placeholder="tu@correo.com" />
+          <button class="service-submit" type="submit">Continuar por WhatsApp <span aria-hidden="true">↗</span></button>
+        </form>
+        <p class="service-email-note">Se abrirá WhatsApp con el plan, sus características y el precio listos para enviar. Revísalos y pulsa Enviar.</p>
+      </div>
+    </dialog>
+    <dialog class="store-dialog" id="store-dialog" aria-labelledby="store-dialog-title">
+      <div class="store-panel">
+        <div class="programs-header store-header">
+          <div>
+            <p class="eyebrow">Sheep Store / Tienda</p>
+            <h2 id="store-dialog-title">Tienda de tecnología</h2>
+            <p class="store-intro">PC de escritorio, laptops y accesorios en una sola tienda. Explora productos nuevos, Open Box y reacondicionados.</p>
+          </div>
+          <button class="programs-close store-close" type="button" aria-label="Cerrar tienda de PC">×</button>
+        </div>
+        <div class="store-toolbar">
+          <div class="store-category-filters" role="group" aria-label="Filtrar productos por categoría">
+            <button class="store-filter is-active" type="button" data-store-category-filter="todos" aria-pressed="true">Todo</button>
+            <button class="store-filter" type="button" data-store-category-filter="computacion" aria-pressed="false">PC - Escritorio</button>
+            <button class="store-filter" type="button" data-store-category-filter="laptops" aria-pressed="false">Laptops</button>
+            <button class="store-filter" type="button" data-store-category-filter="accesorios" aria-pressed="false">Accesorios</button>
+          </div>
+          <div class="store-distribution-filters" role="group" aria-label="Filtrar productos por zona" hidden>
+            <span>Zona:</span>
+            <button class="store-filter is-active" type="button" data-store-distribution-filter="todos" aria-pressed="true">Todo</button>
+            <button class="store-filter" type="button" data-store-distribution-filter="gamer" aria-pressed="false">Gamer</button>
+            <button class="store-filter" type="button" data-store-distribution-filter="oficina" aria-pressed="false">Oficina / hogar</button>
+          </div>
+          <div class="store-toolbar-options">
+          <div class="store-filters" role="group" aria-label="Filtrar productos por condición">
+            <button class="store-filter is-active" type="button" data-store-filter="todos" aria-pressed="true">Todos</button>
+            <button class="store-filter" type="button" data-store-filter="nuevo" aria-pressed="false">Nuevas</button>
+            <button class="store-filter" type="button" data-store-filter="openbox" aria-pressed="false">Open Box</button>
+            <button class="store-filter" type="button" data-store-filter="reacondicionada" aria-pressed="false">Reacondicionadas</button>
+          </div>
+          <p class="store-demo-note">Confirma disponibilidad al solicitar tu pedido.</p>
+          </div>
+        </div>
+        <div class="store-layout">
+          <div class="store-product-grid" aria-label="Productos disponibles">
+            <article class="store-product-card store-configurable-product" data-store-category="computacion" data-store-distribution="oficina" data-store-condition="nuevo" data-product-id="sheep-office-i3" data-product-name="Core i3 tercera generación">
+              <div class="store-product-art store-art-office" aria-hidden="true">
+                <span class="store-product-tag">OFICINA</span>
+                <img class="store-pc-image store-office-image" src="assets/pc-sheep-office.png" alt="" loading="eager" decoding="async" />
+              </div>
+              <div class="store-product-info">
+                <p class="store-product-kind">PC DE OFICINA</p>
+                <h3>Core i3 tercera generación</h3>
+                <p class="store-product-description">Intel Core i3 de tercera generación: para ofimática, navegación, clases y tareas diarias. Con gráficos integrados compatibles.</p>
+                <div class="store-product-purchase"><span class="store-starting-price">Desde <strong>S/ 400</strong></span><button class="store-add-button" type="button" data-configure-office="sheep-office-i3">Personalizar equipo</button></div>
+              </div>
+            </article>
+            <article class="store-product-card store-configurable-product" data-store-category="computacion" data-store-distribution="oficina" data-store-condition="nuevo" data-product-id="sheep-office-i5" data-product-name="Core i5 tercera generación">
+              <div class="store-product-art store-art-office" aria-hidden="true">
+                <span class="store-product-tag">OFICINA</span>
+                <img class="store-pc-image store-office-image" src="assets/pc-sheep-office.png" alt="" loading="eager" decoding="async" />
+              </div>
+              <div class="store-product-info">
+                <p class="store-product-kind">PC DE OFICINA</p>
+                <h3>Core i5 tercera generación</h3>
+                <p class="store-product-description">Intel Core i5 de tercera generación: adecuado para ofimática, estudio, navegación y multitarea moderada. Con gráficos integrados compatibles.</p>
+                <div class="store-product-purchase"><span class="store-starting-price">Desde <strong>S/ 450</strong></span><button class="store-add-button" type="button" data-configure-office="sheep-office-i5">Personalizar equipo</button></div>
+              </div>
+            </article>
+            <article class="store-product-card store-configurable-product" data-store-category="computacion" data-store-distribution="oficina" data-store-condition="nuevo" data-product-id="sheep-office-i7" data-product-name="Core i7 tercera generación">
+              <div class="store-product-art store-art-office" aria-hidden="true">
+                <span class="store-product-tag">OFICINA</span>
+                <img class="store-pc-image store-office-image" src="assets/pc-sheep-office.png" alt="" loading="eager" decoding="async" />
+              </div>
+              <div class="store-product-info">
+                <p class="store-product-kind">PC DE OFICINA</p>
+                <h3>Core i7 tercera generación</h3>
+                <p class="store-product-description">Intel Core i7 de tercera generación: pensado para multitarea, trabajo y aplicaciones de oficina exigentes. Con gráficos integrados compatibles.</p>
+                <div class="store-product-purchase"><span class="store-starting-price">Desde <strong>S/ 550</strong></span><button class="store-add-button" type="button" data-configure-office="sheep-office-i7">Personalizar equipo</button></div>
+              </div>
+            </article>
+            <article class="store-product-card store-laptop-card" data-store-category="laptops" data-store-distribution="oficina" data-store-condition="reacondicionada" data-product-id="dell-latitude-5400" data-product-name="Dell Latitude 5400" data-product-price="1190">
+              <div class="store-product-art store-art-laptop-inventory">
+                <span class="store-product-tag store-condition-reconditioned">REACONDICIONADA</span><span class="store-product-zone">OFICINA / HOGAR</span>
+                <img class="store-laptop-image" src="https://i.dell.com/is/image/DellContent//content/dam/ss2/product-images/dell-client-products/notebooks/latitude-notebooks/14-5400/global-spi/ng/notebook-latitude-14-5400-nt-relsize-500-ng.psd?fmt=jpg&amp;wid=1200" alt="Laptop Dell Latitude 5400" loading="lazy" decoding="async" />
+              </div>
+              <div class="store-product-info"><p class="store-product-kind">LAPTOP · OFICINA / HOGAR</p><h3>Dell Latitude 5400</h3><p class="store-product-description">Core i5 8.ª gen · 8 GB RAM · SSD 256 GB</p><button class="store-laptop-details-button" type="button" data-open-laptop-details aria-label="Ver especificaciones de Dell Latitude 5400">Ver especificaciones completas</button>
+                <div class="store-product-purchase store-laptop-purchase"><div class="store-laptop-prices"><span class="store-laptop-price-label">Precio justo al público</span><span class="store-laptop-original-row"><del class="store-laptop-public-price">S/ 1,290</del><span class="store-laptop-discount">-7.75%</span></span><span class="store-laptop-price-label">Precio de venta</span><strong class="store-laptop-sale-price">S/ 1,190</strong></div><button class="store-add-button" type="button" data-add-to-cart>Agregar</button></div>
+              </div>
+            </article>
+            <article class="store-product-card store-laptop-card" data-store-category="laptops" data-store-distribution="oficina" data-store-condition="reacondicionada" data-product-id="dell-vostro-3490" data-product-name="Dell Vostro 3490" data-product-price="1300">
+              <div class="store-product-art store-art-laptop-inventory">
+                <span class="store-product-tag store-condition-reconditioned">REACONDICIONADA</span><span class="store-product-zone">OFICINA / HOGAR</span>
+                <img class="store-laptop-image" src="https://i.dell.com/is/image/DellContent//content/dam/ss2/product-images/dell-client-products/notebooks/vostro-notebooks/14-3480/global-spi/ng/notebook-vostro-14-3480-nt-black-relsize-500-ng.psd?fmt=jpg&amp;wid=1200" alt="Laptop Dell Vostro 3490" loading="lazy" decoding="async" />
+              </div>
+              <div class="store-product-info"><p class="store-product-kind">LAPTOP · OFICINA / HOGAR</p><h3>Dell Vostro 3490</h3><p class="store-product-description">Core i5-10210U · 8 GB RAM · HDD 500 GB</p><button class="store-laptop-details-button" type="button" data-open-laptop-details aria-label="Ver especificaciones de Dell Vostro 3490">Ver especificaciones completas</button>
+                <div class="store-product-purchase store-laptop-purchase"><div class="store-laptop-prices"><span class="store-laptop-price-label">Precio justo al público</span><span class="store-laptop-original-row"><del class="store-laptop-public-price">S/ 1,390</del><span class="store-laptop-discount">-6.47%</span></span><span class="store-laptop-price-label">Precio de venta</span><strong class="store-laptop-sale-price">S/ 1,300</strong></div><button class="store-add-button" type="button" data-add-to-cart>Agregar</button></div>
+              </div>
+            </article>
+            <article class="store-product-card store-laptop-card" data-store-category="laptops" data-store-distribution="gamer" data-store-condition="reacondicionada" data-product-id="dell-inspiron-3501" data-product-name="Dell Inspiron 3501" data-product-price="1500">
+              <div class="store-product-art store-art-laptop-inventory store-art-laptop-gamer">
+                <span class="store-product-tag store-condition-reconditioned">REACONDICIONADA</span><span class="store-product-zone store-product-zone-gamer">GAMER</span>
+                <img class="store-laptop-image" src="https://i.dell.com/is/image/DellContent//content/dam/ss2/product-images/dell-client-products/notebooks/inspiron-notebooks/inspiron-3501/global-spi/ng/notebook-inspiron-15-3501-nt-relsize-500-ng.psd?fmt=jpg&amp;wid=1200" alt="Laptop Dell Inspiron 3501 con gráfica MX330" loading="lazy" decoding="async" />
+              </div>
+              <div class="store-product-info"><p class="store-product-kind">LAPTOP · GAMER</p><h3>Dell Inspiron 3501</h3><p class="store-product-description">Core i5-1135G7 · 8 GB RAM · SSD 256 GB · MX330</p><button class="store-laptop-details-button" type="button" data-open-laptop-details aria-label="Ver especificaciones de Dell Inspiron 3501">Ver especificaciones completas</button>
+                <div class="store-product-purchase store-laptop-purchase"><div class="store-laptop-prices"><span class="store-laptop-price-label">Precio justo al público</span><span class="store-laptop-original-row"><del class="store-laptop-public-price">S/ 1,750</del><span class="store-laptop-discount">-14.29%</span></span><span class="store-laptop-price-label">Precio de venta</span><strong class="store-laptop-sale-price">S/ 1,500</strong></div><button class="store-add-button" type="button" data-add-to-cart>Agregar</button></div>
+              </div>
+            </article>
+            <article class="store-product-card store-laptop-card" data-store-category="laptops" data-store-distribution="oficina" data-store-condition="reacondicionada" data-product-id="dell-inspiron-15-3511" data-product-name="Dell Inspiron 15 3511" data-product-price="1490">
+              <div class="store-product-art store-art-laptop-inventory">
+                <span class="store-product-tag store-condition-reconditioned">REACONDICIONADA</span><span class="store-product-zone">OFICINA / HOGAR</span>
+                <img class="store-laptop-image" src="https://i.dell.com/is/image/DellContent/content/dam/ss2/product-images/dell-client-products/notebooks/inspiron-notebooks/inspiron-15-3511/spi/ng/notebook-inspiron-15-3511-black-nt-relsize-500-ng.psd?fmt=png-alpha&amp;wid=1200&amp;hei=504" alt="Laptop Dell Inspiron 15 3511" loading="lazy" decoding="async" />
+              </div>
+              <div class="store-product-info"><p class="store-product-kind">LAPTOP · OFICINA / HOGAR</p><h3>Dell Inspiron 15 3511</h3><p class="store-product-description">Core i5-1135G7 · 8 GB RAM · HDD 500 GB · Iris Xe</p><button class="store-laptop-details-button" type="button" data-open-laptop-details aria-label="Ver especificaciones de Dell Inspiron 15 3511">Ver especificaciones completas</button>
+                <div class="store-product-purchase store-laptop-purchase"><div class="store-laptop-prices"><span class="store-laptop-price-label">Precio justo al público</span><span class="store-laptop-original-row"><del class="store-laptop-public-price">S/ 1,600</del><span class="store-laptop-discount">-6.88%</span></span><span class="store-laptop-price-label">Precio de venta</span><strong class="store-laptop-sale-price">S/ 1,490</strong></div><button class="store-add-button" type="button" data-add-to-cart>Agregar</button></div>
+              </div>
+            </article>
+            <article class="store-product-card store-laptop-card" data-store-category="laptops" data-store-distribution="gamer" data-store-condition="reacondicionada" data-product-id="hp-250-g8" data-product-name="HP 250 G8" data-product-price="1790">
+              <div class="store-product-art store-art-laptop-inventory store-art-laptop-gamer">
+                <span class="store-product-tag store-condition-reconditioned">REACONDICIONADA</span><span class="store-product-zone store-product-zone-gamer">GAMER</span>
+                <img class="store-laptop-image" src="https://pe-media.hptiendaenlinea.com/catalog/product/c/0/c07972060.png" alt="Laptop HP 250 G8 con gráfica MX330" loading="lazy" decoding="async" />
+              </div>
+              <div class="store-product-info"><p class="store-product-kind">LAPTOP · GAMER</p><h3>HP 250 G8</h3><p class="store-product-description">Core i7-1065G7 · 8 GB RAM · HDD 500 GB · MX330</p><button class="store-laptop-details-button" type="button" data-open-laptop-details aria-label="Ver especificaciones de HP 250 G8">Ver especificaciones completas</button>
+                <div class="store-product-purchase store-laptop-purchase"><div class="store-laptop-prices"><span class="store-laptop-price-label">Precio justo al público</span><span class="store-laptop-original-row"><del class="store-laptop-public-price">S/ 1,850</del><span class="store-laptop-discount">-3.24%</span></span><span class="store-laptop-price-label">Precio de venta</span><strong class="store-laptop-sale-price">S/ 1,790</strong></div><button class="store-add-button" type="button" data-add-to-cart>Agregar</button></div>
+              </div>
+            </article>
+            <article class="store-product-card store-laptop-card" data-store-category="laptops" data-store-distribution="oficina" data-store-condition="reacondicionada" data-product-id="thinkpad-e14-gen-1" data-product-name="ThinkPad E14 (Gen 1)" data-product-price="1500">
+              <div class="store-product-art store-art-laptop-inventory">
+                <span class="store-product-tag store-condition-reconditioned">REACONDICIONADA</span><span class="store-product-zone">OFICINA / HOGAR</span>
+                <img class="store-laptop-image" src="https://psrefstuff.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_E14/Compressedimage/ThinkPad_E14_CT1_01.png" alt="Laptop Lenovo ThinkPad E14 generación 1" loading="lazy" decoding="async" />
+              </div>
+              <div class="store-product-info"><p class="store-product-kind">LAPTOP · OFICINA / HOGAR</p><h3>ThinkPad E14 (Gen 1)</h3><p class="store-product-description">Core i5 10.ª gen · 8 GB RAM · SSD 256 GB + HDD 500 GB</p><button class="store-laptop-details-button" type="button" data-open-laptop-details aria-label="Ver especificaciones de ThinkPad E14 generación 1">Ver especificaciones completas</button>
+                <div class="store-product-purchase store-laptop-purchase"><div class="store-laptop-prices"><span class="store-laptop-price-label">Precio justo al público</span><span class="store-laptop-original-row"><del class="store-laptop-public-price">S/ 1,650</del><span class="store-laptop-discount">-9.09%</span></span><span class="store-laptop-price-label">Precio de venta</span><strong class="store-laptop-sale-price">S/ 1,500</strong></div><button class="store-add-button" type="button" data-add-to-cart>Agregar</button></div>
+              </div>
+            </article>
+            <article class="store-product-card store-laptop-card" data-store-category="laptops" data-store-distribution="gamer" data-store-condition="reacondicionada" data-product-id="thinkpad-t490s" data-product-name="ThinkPad T490s" data-product-price="1450">
+              <div class="store-product-art store-art-laptop-inventory store-art-laptop-gamer">
+                <span class="store-product-tag store-condition-reconditioned">REACONDICIONADA</span><span class="store-product-zone store-product-zone-gamer">GAMER</span>
+                <img class="store-laptop-image" src="https://psrefstuff.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T490s/Compressedimage/ThinkPad_T490s_CT1_01.png" alt="Laptop Lenovo ThinkPad T490s con gráfica MX330" loading="lazy" decoding="async" />
+              </div>
+              <div class="store-product-info"><p class="store-product-kind">LAPTOP · GAMER</p><h3>ThinkPad T490s</h3><p class="store-product-description">Core i5 · 8 GB RAM · 500 GB · MX330</p><button class="store-laptop-details-button" type="button" data-open-laptop-details aria-label="Ver especificaciones de ThinkPad T490s">Ver especificaciones completas</button>
+                <div class="store-product-purchase store-laptop-purchase"><div class="store-laptop-prices"><span class="store-laptop-price-label">Precio justo al público</span><span class="store-laptop-original-row"><del class="store-laptop-public-price">S/ 1,600</del><span class="store-laptop-discount">-9.38%</span></span><span class="store-laptop-price-label">Precio de venta</span><strong class="store-laptop-sale-price">S/ 1,450</strong></div><button class="store-add-button" type="button" data-add-to-cart>Agregar</button></div>
+              </div>
+            </article>
+            <article class="store-product-card store-laptop-card" data-store-category="laptops" data-store-distribution="gamer" data-store-condition="reacondicionada" data-product-id="thinkpad-e590" data-product-name="ThinkPad E590" data-product-price="1650">
+              <div class="store-product-art store-art-laptop-inventory store-art-laptop-gamer">
+                <span class="store-product-tag store-condition-reconditioned">REACONDICIONADA</span><span class="store-product-zone store-product-zone-gamer">GAMER</span>
+                <img class="store-laptop-image" src="https://psrefstuff.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_E590/Compressedimage/ThinkPad_E590_CT1_01.png" alt="Laptop Lenovo ThinkPad E590 con gráfica RX 550X" loading="lazy" decoding="async" />
+              </div>
+              <div class="store-product-info"><p class="store-product-kind">LAPTOP · GAMER</p><h3>ThinkPad E590</h3><p class="store-product-description">Core i7-8565U · 8 GB RAM · SSD 512 GB · RX 550X</p><button class="store-laptop-details-button" type="button" data-open-laptop-details aria-label="Ver especificaciones de ThinkPad E590">Ver especificaciones completas</button>
+                <div class="store-product-purchase store-laptop-purchase"><div class="store-laptop-prices"><span class="store-laptop-price-label">Precio justo al público</span><span class="store-laptop-original-row"><del class="store-laptop-public-price">S/ 1,790</del><span class="store-laptop-discount">-7.82%</span></span><span class="store-laptop-price-label">Precio de venta</span><strong class="store-laptop-sale-price">S/ 1,650</strong></div><button class="store-add-button" type="button" data-add-to-cart>Agregar</button></div>
+              </div>
+            </article>
+            <article class="store-product-card store-laptop-card" data-store-category="laptops" data-store-distribution="gamer" data-store-condition="reacondicionada" data-product-id="thinkpad-e580" data-product-name="ThinkPad E580" data-product-price="1600">
+              <div class="store-product-art store-art-laptop-inventory store-art-laptop-gamer">
+                <span class="store-product-tag store-condition-reconditioned">REACONDICIONADA</span><span class="store-product-zone store-product-zone-gamer">GAMER</span>
+                <img class="store-laptop-image" src="https://psrefstuff.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_E580/Compressedimage/ThinkPad_E580_CT1_01.png" alt="Laptop Lenovo ThinkPad E580 con gráfica RX 550" loading="lazy" decoding="async" />
+              </div>
+              <div class="store-product-info"><p class="store-product-kind">LAPTOP · GAMER</p><h3>ThinkPad E580</h3><p class="store-product-description">Core i7-8550U · 8 GB RAM · SSD 512 GB · RX 550</p><button class="store-laptop-details-button" type="button" data-open-laptop-details aria-label="Ver especificaciones de ThinkPad E580">Ver especificaciones completas</button>
+                <div class="store-product-purchase store-laptop-purchase"><div class="store-laptop-prices"><span class="store-laptop-price-label">Precio justo al público</span><del class="store-laptop-public-price">S/ 1,600</del><span class="store-laptop-price-label">Precio de venta</span><strong class="store-laptop-sale-price">S/ 1,600</strong></div><button class="store-add-button" type="button" data-add-to-cart>Agregar</button></div>
+              </div>
+            </article>
+            <article class="store-product-card store-laptop-card" data-store-category="laptops" data-store-distribution="gamer" data-store-condition="reacondicionada" data-product-id="thinkpad-t590" data-product-name="ThinkPad T590" data-product-price="1800">
+              <div class="store-product-art store-art-laptop-inventory store-art-laptop-gamer">
+                <span class="store-product-tag store-condition-reconditioned">REACONDICIONADA</span><span class="store-product-zone store-product-zone-gamer">GAMER</span>
+                <img class="store-laptop-image" src="https://psrefstuff.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T590/Compressedimage/ThinkPad_T590_CT1_01.png" alt="Laptop Lenovo ThinkPad T590 con gráfica MX250" loading="lazy" decoding="async" />
+              </div>
+              <div class="store-product-info"><p class="store-product-kind">LAPTOP · GAMER</p><h3>ThinkPad T590</h3><p class="store-product-description">Core i7-8565U · 8 GB RAM · SSD 512 GB · MX250</p><button class="store-laptop-details-button" type="button" data-open-laptop-details aria-label="Ver especificaciones de ThinkPad T590">Ver especificaciones completas</button>
+                <div class="store-product-purchase store-laptop-purchase"><div class="store-laptop-prices"><span class="store-laptop-price-label">Precio justo al público</span><span class="store-laptop-original-row"><del class="store-laptop-public-price">S/ 1,950</del><span class="store-laptop-discount">-7.69%</span></span><span class="store-laptop-price-label">Precio de venta</span><strong class="store-laptop-sale-price">S/ 1,800</strong></div><button class="store-add-button" type="button" data-add-to-cart>Agregar</button></div>
+              </div>
+            </article>
+            <article class="store-product-card store-laptop-card" data-store-category="laptops" data-store-distribution="gamer" data-store-condition="reacondicionada" data-product-id="thinkpad-e15-gen-1" data-product-name="ThinkPad E15 (Gen 1)" data-product-price="1900">
+              <div class="store-product-art store-art-laptop-inventory store-art-laptop-gamer">
+                <span class="store-product-tag store-condition-reconditioned">REACONDICIONADA</span><span class="store-product-zone store-product-zone-gamer">GAMER</span>
+                <img class="store-laptop-image" src="https://psrefstuff.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_E15/Compressedimage/ThinkPad_E15_CT1_01.png" alt="Laptop Lenovo ThinkPad E15 generación 1 con gráfica RX 640" loading="lazy" decoding="async" />
+              </div>
+              <div class="store-product-info"><p class="store-product-kind">LAPTOP · GAMER</p><h3>ThinkPad E15 (Gen 1)</h3><p class="store-product-description">Core i7-10510U · 8 GB RAM · SSD 512 GB · RX 640</p><button class="store-laptop-details-button" type="button" data-open-laptop-details aria-label="Ver especificaciones de ThinkPad E15 generación 1">Ver especificaciones completas</button>
+                <div class="store-product-purchase store-laptop-purchase"><div class="store-laptop-prices"><span class="store-laptop-price-label">Precio justo al público</span><span class="store-laptop-original-row"><del class="store-laptop-public-price">S/ 1,990</del><span class="store-laptop-discount">-4.52%</span></span><span class="store-laptop-price-label">Precio de venta</span><strong class="store-laptop-sale-price">S/ 1,900</strong></div><button class="store-add-button" type="button" data-add-to-cart>Agregar</button></div>
+              </div>
+            </article>
+            <article class="store-product-card store-laptop-card" data-store-category="laptops" data-store-distribution="gamer" data-store-condition="openbox" data-product-id="asus-rog-strix-g513rm-openbox" data-product-name="ASUS ROG Strix G513RM OPENBOX" data-product-price="4000">
+              <div class="store-product-art store-art-laptop-inventory store-art-laptop-gamer">
+                <span class="store-product-tag store-condition-openbox">OPENBOX</span><span class="store-product-zone store-product-zone-gamer">GAMER</span>
+                <img class="store-laptop-image" src="https://dlcdnwebimgs.asus.com/gain/87C6B9D5-E3C1-4D9D-BBE9-AD19C16B22C2" alt="ASUS ROG Strix G513RM Open Box con RTX 3060" loading="lazy" decoding="async" />
+              </div>
+              <div class="store-product-info"><p class="store-product-kind">LAPTOP · OPENBOX · GAMER</p><h3>ASUS ROG Strix G513RM</h3><p class="store-product-description">Ryzen 7 6800H · 16 GB DDR5 · 1 TB · RTX 3060 6 GB</p><button class="store-laptop-details-button" type="button" data-open-laptop-details aria-label="Ver especificaciones de ASUS ROG Strix G513RM">Ver especificaciones completas</button>
+                <div class="store-product-purchase store-laptop-purchase"><div class="store-laptop-prices"><span class="store-laptop-price-label">Precio justo al público</span><span class="store-laptop-original-row"><del class="store-laptop-public-price">S/ 4,350</del><span class="store-laptop-discount">-8.05%</span></span><span class="store-laptop-price-label">Precio de venta</span><strong class="store-laptop-sale-price">S/ 4,000</strong></div><button class="store-add-button" type="button" data-add-to-cart>Agregar</button></div>
+              </div>
+            </article>
+            <article class="store-product-card store-laptop-card" data-store-category="laptops" data-store-distribution="gamer" data-store-condition="openbox" data-product-id="gigabyte-aorus-5-se4-openbox" data-product-name="GIGABYTE AORUS 5 SE4 OPENBOX" data-product-price="4500">
+              <div class="store-product-art store-art-laptop-inventory store-art-laptop-gamer">
+                <span class="store-product-tag store-condition-openbox">OPENBOX</span><span class="store-product-zone store-product-zone-gamer">GAMER</span>
+                <img class="store-laptop-image" src="https://static.gigabyte.com/StaticFile/Image/Global/34537b345ef4f61cdfbfd37ccffb0295/ProductRemoveBg/48759/webp/900" alt="GIGABYTE AORUS 5 SE4 Open Box con RTX 3070" loading="lazy" decoding="async" />
+              </div>
+              <div class="store-product-info"><p class="store-product-kind">LAPTOP · OPENBOX · GAMER</p><h3>GIGABYTE AORUS 5 SE4</h3><p class="store-product-description">Core i7-12700H · 16 GB DDR4 · 512 GB · RTX 3070 8 GB</p><button class="store-laptop-details-button" type="button" data-open-laptop-details aria-label="Ver especificaciones de GIGABYTE AORUS 5 SE4 Open Box">Ver especificaciones completas</button>
+                <div class="store-product-purchase store-laptop-purchase"><div class="store-laptop-prices"><span class="store-laptop-price-label">Precio justo al público</span><span class="store-laptop-original-row"><del class="store-laptop-public-price">S/ 4,790</del><span class="store-laptop-discount">-6.05%</span></span><span class="store-laptop-price-label">Precio de venta</span><strong class="store-laptop-sale-price">S/ 4,500</strong></div><button class="store-add-button" type="button" data-add-to-cart>Agregar</button></div>
+              </div>
+            </article>
+            <article class="store-product-card store-laptop-card" data-store-category="laptops" data-store-distribution="gamer" data-store-condition="nuevo" data-product-id="lenovo-loq-15arp10" data-product-name="Lenovo LOQ 15ARP10" data-product-price="3950">
+              <div class="store-product-art store-art-laptop-inventory store-art-laptop-gamer">
+                <span class="store-product-tag store-condition-new">NUEVA</span><span class="store-product-zone store-product-zone-gamer">GAMER</span>
+                <img class="store-laptop-image" src="https://psrefstuff.lenovo.com/syspool/Sys/Image/LOQ/LOQ_15ARP10E/Compressedimage/LOQ_15ARP10E_CT1_01.png" alt="Laptop nueva Lenovo LOQ 15ARP10 con RTX 3050" loading="lazy" decoding="async" />
+              </div>
+              <div class="store-product-info"><p class="store-product-kind">LAPTOP · NUEVA · GAMER</p><h3>Lenovo LOQ 15ARP10</h3><p class="store-product-description">Ryzen 7 7735HS · 16 GB DDR5 · 512 GB · RTX 3050 6 GB</p><button class="store-laptop-details-button" type="button" data-open-laptop-details aria-label="Ver especificaciones de Lenovo LOQ 15ARP10">Ver especificaciones completas</button>
+                <div class="store-product-purchase store-laptop-purchase"><div class="store-laptop-prices"><span class="store-laptop-price-label">Precio justo al público</span><del class="store-laptop-public-price">S/ 3,950</del><span class="store-laptop-price-label">Precio de venta</span><strong class="store-laptop-sale-price">S/ 3,950</strong></div><button class="store-add-button" type="button" data-add-to-cart>Agregar</button></div>
+              </div>
+            </article>
+            <article class="store-product-card store-laptop-card" data-store-category="laptops" data-store-distribution="gamer" data-store-condition="nuevo" data-product-id="gigabyte-aorus-5-se4-nuevo" data-product-name="GIGABYTE AORUS 5 SE4 NUEVA" data-product-price="5000">
+              <div class="store-product-art store-art-laptop-inventory store-art-laptop-gamer">
+                <span class="store-product-tag store-condition-new">NUEVA</span><span class="store-product-zone store-product-zone-gamer">GAMER</span>
+                <img class="store-laptop-image" src="https://static.gigabyte.com/StaticFile/Image/Global/34537b345ef4f61cdfbfd37ccffb0295/ProductRemoveBg/48759/webp/900" alt="Laptop nueva GIGABYTE AORUS 5 SE4 con RTX 3070" loading="lazy" decoding="async" />
+              </div>
+              <div class="store-product-info"><p class="store-product-kind">LAPTOP · NUEVA · GAMER</p><h3>GIGABYTE AORUS 5 SE4</h3><p class="store-product-description">Core i7-12700H · 16 GB DDR4 · 512 GB · RTX 3070 8 GB</p><button class="store-laptop-details-button" type="button" data-open-laptop-details aria-label="Ver especificaciones de GIGABYTE AORUS 5 SE4 nueva">Ver especificaciones completas</button>
+                <div class="store-product-purchase store-laptop-purchase"><div class="store-laptop-prices"><span class="store-laptop-price-label">Precio justo al público</span><span class="store-laptop-original-row"><del class="store-laptop-public-price">S/ 5,090</del><span class="store-laptop-discount">-1.77%</span></span><span class="store-laptop-price-label">Precio de venta</span><strong class="store-laptop-sale-price">S/ 5,000</strong></div><button class="store-add-button" type="button" data-add-to-cart>Agregar</button></div>
+              </div>
+            </article>
+            <article class="store-product-card" data-store-category="accesorios" data-store-condition="nuevo" data-product-id="mic-havit-gk65-pro" data-product-name="Micrófono Havit Gamenote GK65 PRO" data-product-price="155">
+              <div class="store-product-art store-art-accessory"><img class="store-accessory-image" src="assets/mic-havit-gk65-pro.jpg" alt="Micrófono Havit Gamenote GK65 PRO" loading="lazy" decoding="async" /></div>
+              <div class="store-product-info"><p class="store-product-kind">ACCESORIO</p><h3>Micrófono Havit Gamenote GK65 PRO</h3><div class="store-product-purchase"><span class="store-starting-price">Precio referencial<strong>S/ 155.00</strong></span><button class="store-add-button" type="button" data-add-to-cart>Agregar</button></div></div>
+            </article>
+            <article class="store-product-card" data-store-category="accesorios" data-store-condition="nuevo" data-product-id="parlante-halion-ha-s259" data-product-name="Parlante Gamer RGB Halion HA-S259" data-product-price="80">
+              <div class="store-product-art store-art-accessory"><img class="store-accessory-image" src="assets/parlante-halion-ha-s259.jpg" alt="Parlantes Gamer RGB Halion HA-S259" loading="lazy" decoding="async" /></div>
+              <div class="store-product-info"><p class="store-product-kind">ACCESORIO</p><h3>Parlante Gamer RGB Halion HA-S259</h3><div class="store-product-purchase"><span class="store-starting-price">Precio referencial<strong>S/ 80.00</strong></span><button class="store-add-button" type="button" data-add-to-cart>Agregar</button></div></div>
+            </article>
+            <article class="store-product-card" data-store-category="accesorios" data-store-condition="nuevo" data-product-id="audifono-movisun-urban-buds-2-anc" data-product-name="Audífono Movisun Urban Buds 2 ANC Negro" data-product-price="150.5">
+              <div class="store-product-art store-art-accessory"><img class="store-accessory-image" src="assets/audifono-movisun-urban-buds-2-anc.jpg" alt="Audífono Movisun Urban Buds 2 ANC Negro" loading="lazy" decoding="async" /></div>
+              <div class="store-product-info"><p class="store-product-kind">ACCESORIO</p><h3>Audífono Movisun Urban Buds 2 ANC Negro</h3><div class="store-product-purchase"><span class="store-starting-price">Precio referencial<strong>S/ 150.50</strong></span><button class="store-add-button" type="button" data-add-to-cart>Agregar</button></div></div>
+            </article>
+            <article class="store-product-card" data-store-category="accesorios" data-store-condition="nuevo" data-product-id="audifono-halion-h908" data-product-name="Audífono Vincha Tri-Mode Halion H908" data-product-price="140">
+              <div class="store-product-art store-art-accessory"><img class="store-accessory-image" src="assets/audifono-halion-h908.jpg" alt="Audífono Vincha Tri-Mode Halion H908" loading="lazy" decoding="async" /></div>
+              <div class="store-product-info"><p class="store-product-kind">ACCESORIO</p><h3>Audífono Vincha Tri-Mode Halion H908</h3><div class="store-product-purchase"><span class="store-starting-price">Precio referencial<strong>S/ 140.00</strong></span><button class="store-add-button" type="button" data-add-to-cart>Agregar</button></div></div>
+            </article>
+            <article class="store-product-card" data-store-category="accesorios" data-store-condition="nuevo" data-product-id="parlante-bristol-80w" data-product-name="Parlante Bristol 80W (Halion)" data-product-price="250">
+              <div class="store-product-art store-art-accessory"><img class="store-accessory-image" src="assets/parlante-bristol-80w.webp" alt="Parlante Bristol 80W Halion" loading="lazy" decoding="async" /></div>
+              <div class="store-product-info"><p class="store-product-kind">ACCESORIO</p><h3>Parlante Bristol 80W (Halion)</h3><div class="store-product-purchase"><span class="store-starting-price">Precio referencial<strong>S/ 250.00</strong></span><button class="store-add-button" type="button" data-add-to-cart>Agregar</button></div></div>
+            </article>
+            <article class="store-product-card" data-store-category="accesorios" data-store-condition="nuevo" data-product-id="audifono-havit-h2038u" data-product-name="Audífonos Havit Gamenote H2038U USB 7.1" data-product-price="115">
+              <div class="store-product-art store-art-accessory"><img class="store-accessory-image" src="assets/audifono-havit-h2038u.jpg" alt="Audífonos Havit Gamenote H2038U USB 7.1" loading="lazy" decoding="async" /></div>
+              <div class="store-product-info"><p class="store-product-kind">ACCESORIO</p><h3>Audífonos Havit Gamenote H2038U USB 7.1</h3><div class="store-product-purchase"><span class="store-starting-price">Precio referencial<strong>S/ 115.00</strong></span><button class="store-add-button" type="button" data-add-to-cart>Agregar</button></div></div>
+            </article>
+            <article class="store-product-card" data-store-category="accesorios" data-store-condition="nuevo" data-product-id="auriculares-ewtto-et-a4031b" data-product-name="Auriculares ewtto ET-A4031B" data-product-price="69">
+              <div class="store-product-art store-art-accessory"><img class="store-accessory-image" src="assets/auriculares-ewtto-et-a4031b.jpg" alt="Auriculares ewtto ET-A4031B" loading="lazy" decoding="async" /></div>
+              <div class="store-product-info"><p class="store-product-kind">ACCESORIO</p><h3>Auriculares ewtto ET-A4031B</h3><div class="store-product-purchase"><span class="store-starting-price">Precio referencial<strong>S/ 69.00</strong></span><button class="store-add-button" type="button" data-add-to-cart>Agregar</button></div></div>
+            </article>
+            <article class="store-product-card" data-store-category="accesorios" data-store-condition="nuevo" data-product-id="audifono-movisun-urban-buds-3-anc" data-product-name="Audífonos Movisun Urban Buds 3 ANC" data-product-price="195">
+              <div class="store-product-art store-art-accessory"><img class="store-accessory-image" src="assets/audifono-movisun-urban-buds-3-anc.jpg" alt="Audífonos Movisun Urban Buds 3 ANC" loading="lazy" decoding="async" /></div>
+              <div class="store-product-info"><p class="store-product-kind">ACCESORIO</p><h3>Audífonos Movisun Urban Buds 3 ANC</h3><div class="store-product-purchase"><span class="store-starting-price">Precio referencial<strong>S/ 195.00</strong></span><button class="store-add-button" type="button" data-add-to-cart>Agregar</button></div></div>
+            </article>
+            <article class="store-product-card" data-store-category="accesorios" data-store-condition="nuevo" data-product-id="parlante-halion-ha-s228" data-product-name="Parlante Stereo Gaming Halion HA-S228" data-product-price="39">
+              <div class="store-product-art store-art-accessory"><img class="store-accessory-image" src="assets/parlante-halion-ha-s228.webp" alt="Parlante Stereo Gaming Halion HA-S228" loading="lazy" decoding="async" /></div>
+              <div class="store-product-info"><p class="store-product-kind">ACCESORIO</p><h3>Parlante Stereo Gaming Halion HA-S228</h3><div class="store-product-purchase"><span class="store-starting-price">Precio referencial<strong>S/ 39.00</strong></span><button class="store-add-button" type="button" data-add-to-cart>Agregar</button></div></div>
+            </article>
+            <article class="store-product-card" data-store-category="accesorios" data-store-condition="nuevo" data-product-id="mouse-romax-bluetooth" data-product-name="Mouse Romax Inalámbrico/Bluetooth" data-product-price="35">
+              <div class="store-product-art store-art-accessory"><img class="store-accessory-image" src="assets/mouse-romax-bluetooth.jpg" alt="Mouse Romax inalámbrico y Bluetooth" loading="lazy" decoding="async" /></div>
+              <div class="store-product-info"><p class="store-product-kind">ACCESORIO</p><h3>Mouse Romax Inalámbrico/Bluetooth</h3><div class="store-product-purchase"><span class="store-starting-price">Precio referencial<strong>S/ 35.00</strong></span><button class="store-add-button" type="button" data-add-to-cart>Agregar</button></div></div>
+            </article>
+            <article class="store-product-card" data-store-category="accesorios" data-store-condition="nuevo" data-product-id="combo-icecool-ha-k431c" data-product-name="Combo 3 en 1 Icecool (Halion HA-K431C)" data-product-price="259.9">
+              <div class="store-product-art store-art-accessory"><img class="store-accessory-image" src="assets/combo-icecool-ha-k431c.jpg" alt="Combo Icecool de teclado, mouse y audífonos Halion HA-K431C" loading="lazy" decoding="async" /></div>
+              <div class="store-product-info"><p class="store-product-kind">ACCESORIO</p><h3>Combo 3 en 1 Icecool (Halion HA-K431C)</h3><div class="store-product-purchase"><span class="store-starting-price">Precio referencial<strong>S/ 259.90</strong></span><button class="store-add-button" type="button" data-add-to-cart>Agregar</button></div></div>
+            </article>
+            <article class="store-product-card" data-store-category="accesorios" data-store-condition="nuevo" data-product-id="teclado-redragon-kumara" data-product-name="Teclado Mecánico Redragon Kumara" data-product-price="284.9">
+              <div class="store-product-art store-art-accessory"><img class="store-accessory-image" src="assets/teclado-redragon-kumara.jpg" alt="Teclado mecánico Redragon Kumara" loading="lazy" decoding="async" /></div>
+              <div class="store-product-info"><p class="store-product-kind">ACCESORIO</p><h3>Teclado Mecánico Redragon Kumara</h3><div class="store-product-purchase"><span class="store-starting-price">Precio referencial<strong>S/ 284.90</strong></span><button class="store-add-button" type="button" data-add-to-cart>Agregar</button></div></div>
+            </article>
+            <article class="store-product-card" data-store-category="accesorios" data-store-condition="nuevo" data-product-id="mouse-seisa-ha-m200" data-product-name="Mouse Inalámbrico 2.4GHz Seisa (HA-M200)" data-product-price="47.9">
+              <div class="store-product-art store-art-accessory"><img class="store-accessory-image" src="assets/mouse-seisa-ha-m200.jpg" alt="Mouse inalámbrico Seisa HA-M200" loading="lazy" decoding="async" /></div>
+              <div class="store-product-info"><p class="store-product-kind">ACCESORIO</p><h3>Mouse Inalámbrico 2.4GHz Seisa (HA-M200)</h3><div class="store-product-purchase"><span class="store-starting-price">Precio referencial<strong>S/ 47.90</strong></span><button class="store-add-button" type="button" data-add-to-cart>Agregar</button></div></div>
+            </article>
+            <article class="store-product-card" data-store-category="accesorios" data-store-condition="nuevo" data-product-id="mouse-1-hora-24ghz" data-product-name="Mouse Inalámbrico 1 Hora 2.4 GHz" data-product-price="35">
+              <div class="store-product-art store-art-accessory"><img class="store-accessory-image" src="assets/mouse-1-hora-24ghz.jpg" alt="Mouse inalámbrico 1 Hora 2.4 GHz" loading="lazy" decoding="async" /></div>
+              <div class="store-product-info"><p class="store-product-kind">ACCESORIO</p><h3>Mouse Inalámbrico 1 Hora 2.4 GHz</h3><div class="store-product-purchase"><span class="store-starting-price">Precio referencial<strong>S/ 35.00</strong></span><button class="store-add-button" type="button" data-add-to-cart>Agregar</button></div></div>
+            </article>
+            <article class="store-product-card" data-store-category="accesorios" data-store-condition="nuevo" data-product-id="mouse-seisa-dn-k501" data-product-name="Mouse Inalámbrico Seisa (DN K501)" data-product-price="30">
+              <div class="store-product-art store-art-accessory"><img class="store-accessory-image" src="assets/mouse-seisa-dn-k501.jpg" alt="Mouse inalámbrico Seisa DN K501" loading="lazy" decoding="async" /></div>
+              <div class="store-product-info"><p class="store-product-kind">ACCESORIO</p><h3>Mouse Inalámbrico Seisa (DN K501)</h3><div class="store-product-purchase"><span class="store-starting-price">Precio referencial<strong>S/ 30.00</strong></span><button class="store-add-button" type="button" data-add-to-cart>Agregar</button></div></div>
+            </article>
+            <article class="store-product-card" data-store-category="accesorios" data-store-condition="nuevo" data-product-id="teclado-seisa-dn-k61-tc" data-product-name="Teclado Mecánico Seisa DN-K61-TC" data-product-price="95">
+              <div class="store-product-art store-art-accessory"><img class="store-accessory-image" src="assets/teclado-seisa-dn-k61-tc.jpg" alt="Teclado mecánico Seisa DN-K61-TC" loading="lazy" decoding="async" /></div>
+              <div class="store-product-info"><p class="store-product-kind">ACCESORIO</p><h3>Teclado Mecánico Seisa DN-K61-TC</h3><div class="store-product-purchase"><span class="store-starting-price">Precio referencial<strong>S/ 95.00</strong></span><button class="store-add-button" type="button" data-add-to-cart>Agregar</button></div></div>
+            </article>
+            <article class="store-product-card" data-store-category="accesorios" data-store-condition="nuevo" data-product-id="webcam-halion-ha-w04" data-product-name="Cámara Web Halion HA-W04" data-product-price="75">
+              <div class="store-product-art store-art-accessory"><img class="store-accessory-image" src="assets/webcam-halion-ha-w04.jpg" alt="Cámara web Halion HA-W04" loading="lazy" decoding="async" /></div>
+              <div class="store-product-info"><p class="store-product-kind">ACCESORIO</p><h3>Cámara Web Halion HA-W04</h3><div class="store-product-purchase"><span class="store-starting-price">Precio referencial<strong>S/ 75.00</strong></span><button class="store-add-button" type="button" data-add-to-cart>Agregar</button></div></div>
+            </article>
+            <article class="store-product-card" data-store-category="accesorios" data-store-condition="nuevo" data-product-id="mouse-halion-ha-m425r-t-rex" data-product-name="Mouse Gamer Halion HA-M425R T-Rex" data-product-price="55.9">
+              <div class="store-product-art store-art-accessory"><img class="store-accessory-image" src="assets/mouse-halion-ha-m425r-t-rex.jpg" alt="Mouse gamer Halion HA-M425R T-Rex" loading="lazy" decoding="async" /></div>
+              <div class="store-product-info"><p class="store-product-kind">ACCESORIO</p><h3>Mouse Gamer Halion HA-M425R T-Rex</h3><div class="store-product-purchase"><span class="store-starting-price">Precio referencial<strong>S/ 55.90</strong></span><button class="store-add-button" type="button" data-add-to-cart>Agregar</button></div></div>
+            </article>
+            <article class="store-product-card" data-store-category="accesorios" data-store-condition="nuevo" data-product-id="mouse-halion-m703-mantis-m705" data-product-name="Mouse Halion M703 Blanco" data-product-price="79">
+              <div class="store-product-art store-art-accessory"><img class="store-accessory-image" src="assets/mouse-halion-m703-mantis-m705.png" alt="Mouse Halion M703 blanco" loading="lazy" decoding="async" /></div>
+              <div class="store-product-info"><p class="store-product-kind">ACCESORIO</p><h3>Mouse Halion M703 Blanco</h3><div class="store-product-purchase"><span class="store-starting-price">Precio referencial<strong>S/ 79.00</strong></span><button class="store-add-button" type="button" data-add-to-cart>Agregar</button></div></div>
+            </article>
+            <article class="store-product-card" data-store-category="accesorios" data-store-condition="nuevo" data-product-id="parlantes-halion-ha-s270" data-product-name="Parlantes Gamer Halion HA-S270" data-product-price="45">
+              <div class="store-product-art store-art-accessory"><img class="store-accessory-image" src="assets/parlantes-halion-ha-s270.jpg" alt="Parlantes Gamer Halion HA-S270" loading="lazy" decoding="async" /></div>
+              <div class="store-product-info"><p class="store-product-kind">ACCESORIO</p><h3>Parlantes Gamer Halion HA-S270</h3><div class="store-product-purchase"><span class="store-starting-price">Precio referencial<strong>S/ 45.00</strong></span><button class="store-add-button" type="button" data-add-to-cart>Agregar</button></div></div>
+            </article>
+            <p class="store-empty-state" id="store-empty-state" hidden>No hay productos agregados para esta selección.</p>
+          </div>
+          <aside class="store-cart" aria-labelledby="store-cart-title">
+            <div class="store-cart-heading">
+              <div><p class="store-product-kind">TU SELECCIÓN</p><h3 id="store-cart-title">Carrito</h3></div>
+              <span class="store-cart-count" id="store-cart-count" aria-label="0 productos">0</span>
+            </div>
+            <p class="store-cart-empty" id="store-cart-empty">Aún no agregas equipos.</p>
+            <ul class="store-cart-items" id="store-cart-items" aria-live="polite"></ul>
+            <div class="store-cart-total"><span>Subtotal de muestra</span><strong id="store-cart-total">S/ 0</strong></div>
+            <a class="store-order-button store-order-whatsapp" id="store-whatsapp-order" href="#" aria-disabled="true" tabindex="-1" target="_blank" rel="noopener noreferrer">Comprar por WhatsApp <span aria-hidden="true">↗</span></a>
+            <a class="store-order-button" id="store-email-order" href="#" aria-disabled="true" tabindex="-1" target="_blank" rel="noopener noreferrer">Comprar por Gmail <span aria-hidden="true">↗</span></a>
+            <p class="store-cart-disclaimer">Al elegir un canal se descargará el resumen PDF y se abrirá el mensaje listo para enviar. En WhatsApp podrás adjuntar el PDF descargado. Precios referenciales; no se realizan pagos en línea.</p>
+          </aside>
+        </div>
+        <p class="visually-hidden" id="store-status" role="status" aria-live="polite"></p>
+      </div>
+      <dialog class="office-config-dialog" id="office-config-dialog" aria-labelledby="office-config-title">
+        <div class="office-config-panel">
+          <div class="office-config-image">
+            <img src="assets/pc-sheep-office.png" alt="Gabinete de PC de oficina Sheep Store" />
+            <span class="office-config-tag">PC DE OFICINA</span>
+          </div>
+          <div class="office-config-content">
+            <div class="office-config-heading">
+              <div>
+                <p class="store-product-kind">ARMA TU CONFIGURACIÓN</p>
+                <h2 id="office-config-title">Core i3 tercera generación</h2>
+                <p id="office-config-description">Procesador Intel Core i3 de tercera generación. Para juegos ligeros el rendimiento depende de los gráficos integrados del modelo exacto.</p>
+                <p class="office-config-psu">Fuente de poder <strong>600 W Halion</strong></p>
+                <p>Elige RAM y almacenamiento para ver el precio actualizado.</p>
+              </div>
+              <button class="office-config-close" type="button" aria-label="Cerrar personalización">×</button>
+            </div>
+            <fieldset class="office-choice-group">
+              <legend>Memoria RAM</legend>
+              <div class="office-choice-options" role="group" aria-label="Selecciona memoria RAM">
+                <button class="office-choice-button is-selected" type="button" data-config-ram-option="8" aria-pressed="true"><strong>8 GB</strong></button>
+                <button class="office-choice-button" type="button" data-config-ram-option="12" aria-pressed="false"><strong>12 GB</strong></button>
+                <button class="office-choice-button" type="button" data-config-ram-option="16" aria-pressed="false"><strong>16 GB</strong></button>
+              </div>
+            </fieldset>
+            <fieldset class="office-choice-group">
+              <legend>Almacenamiento</legend>
+              <div class="office-storage-options" role="group" aria-label="Selecciona almacenamiento">
+                <button class="office-storage-button is-selected" type="button" data-config-storage-option="hdd500" aria-pressed="true">
+                  <span class="office-storage-icon" aria-hidden="true">HDD</span>
+                  <span><strong>500 GB HDD</strong><small>Disco mecánico</small></span>
+                  <span class="office-storage-check" aria-hidden="true">✓</span>
+                </button>
+                <button class="office-storage-button" type="button" data-config-storage-option="ssd240" aria-pressed="false">
+                  <span class="office-storage-icon office-ssd-icon" aria-hidden="true">SSD</span>
+                  <span><strong>240 GB SSD</strong><small>Sólido · alta velocidad</small></span>
+                  <span class="office-storage-check" aria-hidden="true">✓</span>
+                </button>
+              </div>
+            </fieldset>
+            <div class="office-config-summary">
+              <div><small>Tu configuración</small><p id="office-config-summary-text">Core i3 · 8 GB RAM · 500 GB HDD mecánico</p></div>
+              <strong id="office-config-price">S/ 400</strong>
+            </div>
+            <button class="office-config-add" type="button" data-add-configured-product>Agregar configuración al carrito <span aria-hidden="true">↗</span></button>
+            <p class="office-config-note">Precio referencial de esta simulación.</p>
+          </div>
+        </div>
+      </dialog>
+    </dialog>
+    <dialog class="laptop-details-dialog" id="laptop-details-dialog" aria-labelledby="laptop-details-title">
+      <div class="laptop-details-panel">
+        <header class="laptop-details-header">
+          <div>
+            <p class="store-product-kind">FICHA DEL EQUIPO</p>
+            <h2 id="laptop-details-title"></h2>
+          </div>
+          <button class="laptop-details-close" type="button" aria-label="Cerrar detalles de la laptop">×</button>
+        </header>
+        <div class="laptop-details-image-wrap">
+          <img id="laptop-details-image" alt="" />
+        </div>
+        <section class="laptop-details-content" aria-labelledby="laptop-details-components-title">
+          <div class="laptop-details-spec-sheet">
+            <h3 id="laptop-details-components-title">Ficha técnica</h3>
+            <dl id="laptop-details-specs" class="laptop-details-specs"></dl>
+          </div>
+          <p id="laptop-details-description" class="laptop-details-description"></p>
+          <p id="laptop-details-note" class="laptop-details-note"></p>
+          <a id="laptop-details-source" class="laptop-details-source" href="#" target="_blank" rel="noopener noreferrer">Consultar ficha oficial del fabricante <span aria-hidden="true">↗</span></a>
+        </section>
+        <footer class="laptop-details-purchase">
+          <div><span>Precio de venta</span><strong id="laptop-details-price"></strong></div>
+          <button class="store-add-button" type="button" data-laptop-details-add>Agregar al carrito</button>
+        </footer>
+      </div>
+    </dialog>
+    <dialog class="game-store-dialog" id="game-store-dialog" aria-labelledby="game-store-window-title">
+      <header class="game-store-window-header">
+        <strong id="game-store-window-title">Sheep Store · Juegos</strong>
+        <button class="game-store-window-close" type="button" aria-label="Cerrar la tienda de juegos">×</button>
+      </header>
+      <iframe class="game-store-frame" src="assets/game-store-preview.html?v=20261209-holiday-everywhere" title="Tienda de juegos Sheep Store"></iframe>
+    </dialog>
+  </body>
+</html>
