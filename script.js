@@ -23,10 +23,74 @@ if (ledChase instanceof HTMLElement) {
   });
 }
 
+if ("IntersectionObserver" in window) {
+  const animationObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      entry.target.classList.toggle("is-offscreen-animation", !entry.isIntersecting);
+    });
+  }, { rootMargin: "120px 0px" });
+
+  document.querySelectorAll(
+    ".holiday-garland, .hero-holiday-lights, .logo-stage, .led-strip, .product-marquee, .wallpaper-strip, .closing-dog-scene, .catalog-elf, .interactive-wallpaper",
+  ).forEach((element) => animationObserver.observe(element));
+}
+
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  document.querySelectorAll(".interactive-wallpaper").forEach((section) => {
+    let pointerFrame = 0;
+    let pointerX = 0;
+    let pointerY = 0;
+
+    section.addEventListener("pointermove", (event) => {
+      pointerX = event.clientX;
+      pointerY = event.clientY;
+      if (pointerFrame) return;
+
+      pointerFrame = window.requestAnimationFrame(() => {
+        pointerFrame = 0;
+        const bounds = section.getBoundingClientRect();
+        if (!bounds.width || !bounds.height) return;
+        const x = Math.max(0, Math.min(100, ((pointerX - bounds.left) / bounds.width) * 100));
+        const y = Math.max(0, Math.min(100, ((pointerY - bounds.top) / bounds.height) * 100));
+        section.style.setProperty("--wallpaper-x", `${x}%`);
+        section.style.setProperty("--wallpaper-y", `${y}%`);
+      });
+    }, { passive: true });
+
+    section.addEventListener("pointerleave", () => {
+      if (pointerFrame) window.cancelAnimationFrame(pointerFrame);
+      pointerFrame = 0;
+      section.style.removeProperty("--wallpaper-x");
+      section.style.removeProperty("--wallpaper-y");
+    });
+  });
+}
+
+if (
+  "IntersectionObserver" in window &&
+  !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+) {
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-scroll-revealed");
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.08, rootMargin: "0px 0px -48px 0px" });
+
+  document.querySelectorAll(
+    ".led-strip, .catalog-section .section-heading, .category-tabs, .product-marquee, .wallpapers-heading, #wallpaper-gallery, .services-copy, .service-item, .service-disclaimer, .about-mark, .about-copy, .contact-copy, .contact-option, .closing-section > .eyebrow, .closing-section > h2, .closing-section > p:not(.eyebrow), .closing-section > .button",
+  ).forEach((element) => {
+    element.classList.add("scroll-reveal");
+    revealObserver.observe(element);
+  });
+}
+
 if (heroBackgroundVideo instanceof HTMLVideoElement) {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const heroVideoSection = heroBackgroundVideo.closest(".hero");
-  let heroVideoVisible = true;
+  const canObserveHeroVideo = Boolean(heroVideoSection && "IntersectionObserver" in window);
+  let heroVideoVisible = !canObserveHeroVideo;
 
   const updateHeroVideoPlayback = () => {
     if (reducedMotion.matches || document.hidden || !heroVideoVisible) {
@@ -43,7 +107,7 @@ if (heroBackgroundVideo instanceof HTMLVideoElement) {
   reducedMotion.addEventListener("change", updateHeroVideoPlayback);
   document.addEventListener("visibilitychange", updateHeroVideoPlayback);
 
-  if (heroVideoSection && "IntersectionObserver" in window) {
+  if (canObserveHeroVideo && heroVideoSection) {
     const heroVideoObserver = new IntersectionObserver(([entry]) => {
       heroVideoVisible = entry.isIntersecting;
       updateHeroVideoPlayback();
@@ -1454,6 +1518,15 @@ const storeCategoryFilters = document.querySelectorAll("[data-store-category-fil
 const storeDistributionFilters = document.querySelectorAll("[data-store-distribution-filter]");
 const storeDistributionGroup = document.querySelector(".store-distribution-filters");
 const storeProducts = document.querySelectorAll(".store-product-card");
+const storePanel = document.querySelector(".store-panel");
+const storeFilterToggle = document.querySelector("[data-store-filter-toggle]");
+const storeFilterClose = document.querySelector("[data-store-filter-close]");
+const storeFilterDrawer = document.querySelector("#store-filter-drawer");
+const storeMaxPrice = document.querySelector("#store-max-price");
+const storePriceReset = document.querySelector("[data-store-price-reset]");
+const storePriceFeedback = document.querySelector("#store-price-feedback");
+const storeBrandFilter = document.querySelector("#store-brand-filter");
+const storeCoreFilter = document.querySelector("#store-core-filter");
 const storeCartItems = document.querySelector("#store-cart-items");
 const storeCartCount = document.querySelector("#store-cart-count");
 const storeCartEmpty = document.querySelector("#store-cart-empty");
@@ -1479,6 +1552,15 @@ if (
   officeConfigDialog instanceof HTMLDialogElement &&
   laptopDetailsDialog instanceof HTMLDialogElement &&
   storeCloseButton instanceof HTMLButtonElement &&
+  storePanel instanceof HTMLElement &&
+  storeFilterToggle instanceof HTMLButtonElement &&
+  storeFilterClose instanceof HTMLButtonElement &&
+  storeFilterDrawer instanceof HTMLElement &&
+  storeMaxPrice instanceof HTMLInputElement &&
+  storePriceReset instanceof HTMLButtonElement &&
+  storePriceFeedback instanceof HTMLElement &&
+  storeBrandFilter instanceof HTMLSelectElement &&
+  storeCoreFilter instanceof HTMLSelectElement &&
   laptopDetailsCloseButton instanceof HTMLButtonElement &&
   laptopDetailsTitle instanceof HTMLElement &&
   laptopDetailsImage instanceof HTMLImageElement &&
@@ -1537,6 +1619,18 @@ if (
   let selectedCategory = "todos";
   let selectedDistribution = "todos";
   let selectedCondition = "todos";
+  let selectedMaximumPrice = null;
+  let selectedBrand = "todos";
+  let selectedCoreCount = "todos";
+  let selectedPriceRangeError = "";
+  const storeProductPrices = new Map(Array.from(storeProducts, (product) => {
+    const configuredPrices = officePrices[product.dataset.productId || ""];
+    const listedPrice = product.dataset.productPrice;
+    const prices = configuredPrices
+      ? Object.values(configuredPrices).flatMap(Object.values)
+      : listedPrice === undefined ? [] : [Number(listedPrice)];
+    return [product, prices.filter((price) => Number.isFinite(price) && price >= 0)];
+  }));
   const formatPrice = (price) => `S/ ${price.toLocaleString("en-US", {
     minimumFractionDigits: Number.isInteger(price) ? 0 : 2,
     maximumFractionDigits: 2,
@@ -2194,6 +2288,80 @@ if (
     if (!laptopDetailsDialog.open) laptopDetailsDialog.showModal();
   };
 
+  const storeBrandPrefixes = [
+    ["sheep-office-", "Sheep Store"],
+    ["dell-", "Dell"],
+    ["hp-", "HP"],
+    ["thinkpad-", "Lenovo"],
+    ["asus-", "ASUS"],
+    ["gigabyte-", "GIGABYTE"],
+    ["lenovo-", "Lenovo"],
+    ["mic-havit-", "Havit"],
+    ["audifono-havit-", "Havit"],
+    ["parlante-halion-", "Halion"],
+    ["audifono-halion-", "Halion"],
+    ["mouse-halion-", "Halion"],
+    ["webcam-halion-", "Halion"],
+    ["parlante-bristol-", "Halion"],
+    ["audifono-movisun-", "Movisun"],
+    ["auriculares-ewtto-", "Ewtto"],
+    ["mouse-romax-", "Romax"],
+    ["combo-icecool-", "Halion"],
+    ["teclado-redragon-", "Redragon"],
+    ["mouse-seisa-", "Seisa"],
+    ["teclado-seisa-", "Seisa"],
+    ["mouse-1-hora-", "1 Hora"],
+    ["parlantes-halion-", "Halion"],
+  ];
+  const storeProductBrands = new Map(Array.from(storeProducts, (product) => {
+    const productId = product.dataset.productId || "";
+    const brandEntry = storeBrandPrefixes.find(([prefix]) => productId.startsWith(prefix));
+    return [product, brandEntry?.[1] || "Sin especificar"];
+  }));
+  let storeAvailableBrands = [];
+  const updateStoreBrandOptions = () => {
+    const availableProducts = Array.from(storeProductBrands.keys()).filter((product) => {
+      const matchesCategory = selectedCategory === "todos" || product.dataset.storeCategory === selectedCategory;
+      const hasDistribution = selectedCategory === "computacion" || selectedCategory === "laptops";
+      const matchesDistribution = !hasDistribution ||
+        selectedDistribution === "todos" ||
+        product.dataset.storeCategory !== selectedCategory ||
+        product.dataset.storeDistribution === selectedDistribution;
+      return matchesCategory && matchesDistribution;
+    });
+    storeAvailableBrands = Array.from(new Set(availableProducts.map((product) => storeProductBrands.get(product))))
+      .sort((first, second) => first.localeCompare(second, "es"));
+    storeBrandFilter.querySelectorAll("option:not([value='todos'])").forEach((option) => option.remove());
+    storeAvailableBrands.forEach((brand) => {
+      const option = document.createElement("option");
+      option.value = brand;
+      option.textContent = brand;
+      storeBrandFilter.append(option);
+    });
+    if (selectedBrand !== "todos" && !storeAvailableBrands.includes(selectedBrand)) {
+      selectedBrand = "todos";
+    }
+    storeBrandFilter.value = selectedBrand;
+  };
+  updateStoreBrandOptions();
+  const storeProductCoreCounts = new Map(Array.from(storeProducts, (product) => {
+    const specifications = laptopTechnicalSpecifications[product.dataset.productId || ""];
+    const coreSpec = specifications
+      ?.find(([label]) => label === "Núcleos del procesador")?.[1]
+      .trim();
+    const coreCountMatch = coreSpec?.match(/^(\d+)(?:\s+\(\d+ P-cores \+ \d+ E-cores\))?$/);
+    return [product, coreCountMatch ? Number(coreCountMatch[1]) : null];
+  }));
+  const storeAvailableCoreCounts = Array.from(new Set(
+    Array.from(storeProductCoreCounts.values()).filter((coreCount) => Number.isInteger(coreCount))
+  )).sort((first, second) => first - second);
+  storeAvailableCoreCounts.forEach((coreCount) => {
+    const option = document.createElement("option");
+    option.value = String(coreCount);
+    option.textContent = `${coreCount} núcleos`;
+    storeCoreFilter.append(option);
+  });
+
   const updateStoreProducts = () => {
     let visibleCount = 0;
     storeProducts.forEach((product) => {
@@ -2204,12 +2372,33 @@ if (
         product.dataset.storeCategory !== selectedCategory ||
         product.dataset.storeDistribution === selectedDistribution;
       const matchesCondition = selectedCondition === "todos" || product.dataset.storeCondition === selectedCondition;
-      product.hidden = !matchesCategory || !matchesDistribution || !matchesCondition;
+      const prices = storeProductPrices.get(product) || [];
+      const matchesBrand = selectedBrand === "todos" || storeProductBrands.get(product) === selectedBrand;
+      const coreCount = storeProductCoreCounts.get(product);
+      const matchesCoreCount = selectedCoreCount === "todos" || String(coreCount) === selectedCoreCount;
+      const matchesPrice = !selectedPriceRangeError &&
+        (selectedMaximumPrice === null || prices.some((price) => price <= selectedMaximumPrice));
+      product.hidden = !matchesCategory || !matchesDistribution || !matchesCondition ||
+        !matchesPrice || !matchesBrand || !matchesCoreCount;
       if (!product.hidden) visibleCount += 1;
     });
     storeEmptyState.hidden = visibleCount > 0;
+    const productCountLabel = visibleCount === 1 ? "1 producto" : `${visibleCount} productos`;
+    if (selectedPriceRangeError) {
+      storePriceFeedback.textContent = selectedPriceRangeError;
+    } else if (selectedMaximumPrice !== null) {
+      storePriceFeedback.textContent = `${productCountLabel} · Hasta ${formatPrice(selectedMaximumPrice)}`;
+    } else {
+      storePriceFeedback.textContent = `${productCountLabel} · Sin límite máximo`;
+    }
     if (visibleCount === 0) {
-      if (selectedCategory === "laptops") {
+      if (selectedPriceRangeError) {
+        storeEmptyState.textContent = selectedPriceRangeError;
+      } else if (selectedBrand !== "todos" || selectedCoreCount !== "todos") {
+        storeEmptyState.textContent = "No hay productos que coincidan con estos filtros.";
+      } else if (selectedMaximumPrice !== null) {
+        storeEmptyState.textContent = "No hay productos hasta el precio máximo indicado.";
+      } else if (selectedCategory === "laptops") {
         storeEmptyState.textContent = "No hay laptops que coincidan con estos filtros.";
       } else if (selectedCategory === "accesorios") {
         storeEmptyState.textContent = "Aún no has agregado accesorios al catálogo.";
@@ -2223,6 +2412,64 @@ if (
     }
   };
 
+  const updateStorePriceRange = () => {
+    const maximumValue = storeMaxPrice.value.trim() === "" ? null : Number(storeMaxPrice.value);
+    selectedPriceRangeError = "";
+    if (maximumValue !== null && (!Number.isFinite(maximumValue) || maximumValue < 0)) {
+      selectedPriceRangeError = "Ingresa un precio máximo válido mayor o igual a cero.";
+    }
+    storeMaxPrice.setCustomValidity(selectedPriceRangeError);
+    selectedMaximumPrice = maximumValue;
+    updateStoreProducts();
+  };
+
+  storeMaxPrice.addEventListener("input", updateStorePriceRange);
+  storePriceReset.addEventListener("click", () => {
+    storeMaxPrice.value = "";
+    updateStorePriceRange();
+    storeMaxPrice.focus();
+  });
+
+  const setStoreFilterDrawerOpen = (isOpen, restoreFocus = false) => {
+    storePanel.classList.toggle("filters-open", isOpen);
+    storeFilterDrawer.classList.toggle("is-open", isOpen);
+    storeFilterDrawer.setAttribute("aria-hidden", String(!isOpen));
+    storeFilterDrawer.inert = !isOpen;
+    storeFilterToggle.setAttribute("aria-expanded", String(isOpen));
+    storeFilterToggle.setAttribute("aria-label", isOpen ? "Cerrar filtros" : "Abrir filtros");
+    storeFilterToggle.title = isOpen ? "Cerrar filtros" : "Abrir filtros";
+    if (isOpen) {
+      storeMaxPrice.focus();
+    } else if (restoreFocus) {
+      storeFilterToggle.focus();
+    }
+  };
+
+  storeFilterToggle.addEventListener("click", () => {
+    const isOpen = storeFilterToggle.getAttribute("aria-expanded") === "true";
+    setStoreFilterDrawerOpen(!isOpen);
+  });
+  storeFilterClose.addEventListener("click", () => setStoreFilterDrawerOpen(false, true));
+  storeDialog.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || storeFilterToggle.getAttribute("aria-expanded") !== "true") return;
+    event.preventDefault();
+    setStoreFilterDrawerOpen(false, true);
+  });
+  storeDialog.addEventListener("close", () => setStoreFilterDrawerOpen(false));
+  storeBrandFilter.addEventListener("change", () => {
+    selectedBrand = storeBrandFilter.value === "todos" || storeAvailableBrands.includes(storeBrandFilter.value)
+      ? storeBrandFilter.value
+      : "todos";
+    updateStoreProducts();
+  });
+  storeCoreFilter.addEventListener("change", () => {
+    const coreCount = storeCoreFilter.value;
+    selectedCoreCount = coreCount === "todos" || storeAvailableCoreCounts.includes(Number(coreCount))
+      ? coreCount
+      : "todos";
+    updateStoreProducts();
+  });
+
   const selectStoreDistribution = (distribution) => {
     selectedDistribution = distribution;
     storeDistributionFilters.forEach((button) => {
@@ -2230,6 +2477,7 @@ if (
       button.classList.toggle("is-active", isSelected);
       button.setAttribute("aria-pressed", String(isSelected));
     });
+    updateStoreBrandOptions();
     updateStoreProducts();
   };
 
@@ -2244,7 +2492,6 @@ if (
       storeDistributionGroup.hidden = !["computacion", "laptops"].includes(selectedCategory);
     }
     selectStoreDistribution("todos");
-    updateStoreProducts();
   };
 
   const selectStoreCondition = (condition) => {

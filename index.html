@@ -15,8 +15,8 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css?v=20261217-loq-zoom-clean" />
-    <script src="script.js?v=20261217-elf-direction-reset" defer></script>
+    <link rel="stylesheet" href="style.css?v=20261218-performance-3" />
+    <script src="script.js?v=20261218-performance-3" defer></script>
   </head>
   <body>
     <div class="snowfall-overlay" aria-hidden="true"></div>
@@ -54,19 +54,22 @@
     <main>
       <section class="hero" id="inicio">
         <div class="hero-video-backdrop" aria-hidden="true">
-          <video class="hero-background-video" autoplay muted loop playsinline preload="metadata" poster="assets/hero-boomerang-poster.jpg">
+          <video class="hero-background-video" muted loop playsinline preload="none" poster="assets/hero-boomerang-poster.jpg">
             <source src="assets/hero-boomerang.mp4" type="video/mp4" />
           </video>
         </div>
+        <div class="hero-holiday-lights" aria-hidden="true"></div>
+        <p class="hero-slide-index" aria-hidden="true"><span></span>01 / 05</p>
         <div class="hero-copy">
           <p class="eyebrow"><span class="eyebrow-dot"></span> Tecnología para lo que sigue</p>
           <h1>Ideas grandes.<br />Tecnología <span>que acompaña.</span></h1>
+          <p class="hero-brand-lockup" aria-hidden="true">SHEEP STORE</p>
           <p class="hero-description">
             Productos que inspiran y servicios que hacen que todo funcione.
             Encuentra en Sheep Store un mejor camino para conectar con lo que importa.
           </p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#catalogo">Explorar catálogo <span aria-hidden="true">↗</span></a>
+            <a class="button button-primary" href="#catalogo">Explorar catálogo <span aria-hidden="true">→</span></a>
             <a class="text-link" href="#servicios">Conoce nuestros servicios <span aria-hidden="true">→</span></a>
           </div>
           <div class="hero-note">
@@ -77,6 +80,10 @@
 
         <div class="hero-art">
           <div class="logo-stage">
+            <span class="logo-spark-orbit" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span>
+            </span>
             <button class="hero-logo-launch" type="button" data-game-launch aria-label="Escuchar el balido y jugar con la oveja" title="¡Haz clic para jugar!">
               <span class="hero-logo-coin">
                 <img class="hero-logo-face hero-logo-front" src="assets/sheep-christmas.png" alt="" />
@@ -96,31 +103,31 @@
           <div class="led-chase">
             <picture class="led-sheep-picture">
               <source media="(prefers-reduced-motion: reduce)" srcset="assets/sheep-pixel-run-still.png" />
-              <img class="led-sheep" src="assets/sheep-pixel-run.gif" alt="Oveja pixel art de Sheep Store corriendo hacia la izquierda mientras la persiguen unos fantasmas" />
+              <img class="led-sheep" src="assets/sheep-pixel-run.gif" alt="Oveja pixel art de Sheep Store corriendo hacia la izquierda mientras la persiguen unos fantasmas" loading="lazy" decoding="async" />
             </picture>
             <div class="led-chasers" aria-hidden="true">
-              <img class="led-chaser" src="assets/led-chaser-rose.png" alt="" />
-              <img class="led-chaser" src="assets/led-chaser-mint.png" alt="" />
-              <img class="led-chaser" src="assets/led-chaser-cyan.png" alt="" />
-              <img class="led-chaser" src="assets/led-chaser-violet.png" alt="" />
-              <img class="led-chaser" src="assets/led-chaser-amber.png" alt="" />
+              <img class="led-chaser" src="assets/led-chaser-rose.png" alt="" loading="lazy" decoding="async" />
+              <img class="led-chaser" src="assets/led-chaser-mint.png" alt="" loading="lazy" decoding="async" />
+              <img class="led-chaser" src="assets/led-chaser-cyan.png" alt="" loading="lazy" decoding="async" />
+              <img class="led-chaser" src="assets/led-chaser-violet.png" alt="" loading="lazy" decoding="async" />
+              <img class="led-chaser" src="assets/led-chaser-amber.png" alt="" loading="lazy" decoding="async" />
             </div>
           </div>
         </div>
       </section>
 
-      <section class="section catalog-section" id="catalogo">
+      <section class="section catalog-section interactive-wallpaper" id="catalogo">
+        <span class="wallpaper-motion-layer" aria-hidden="true"></span>
         <div class="catalog-stickers" aria-hidden="true">
-          <img class="catalog-sticker sticker-santa-cat" src="assets/christmas-stickers/santa-cat.png" alt="" />
-          <img class="catalog-sticker sticker-reindeer-dog" src="assets/christmas-stickers/reindeer-dog.png" alt="" />
-          <img class="catalog-sticker sticker-snowman-bunny" src="assets/christmas-stickers/snowman-bunny.png" alt="" />
-          <img class="catalog-sticker sticker-elf-hamster" src="assets/christmas-stickers/elf-hamster.png" alt="" />
-          <img class="catalog-sticker sticker-scarf-corgi" src="assets/christmas-stickers/scarf-corgi.png" alt="" />
-          <img class="catalog-sticker sticker-christmas-cat" src="assets/christmas-stickers/christmas-cat.png" alt="" />
+          <img class="catalog-sticker sticker-santa-cat" src="assets/christmas-stickers/santa-cat.png" alt="" loading="lazy" decoding="async" />
+          <img class="catalog-sticker sticker-reindeer-dog" src="assets/christmas-stickers/reindeer-dog.png" alt="" loading="lazy" decoding="async" />
+          <img class="catalog-sticker sticker-snowman-bunny" src="assets/christmas-stickers/snowman-bunny.png" alt="" loading="lazy" decoding="async" />
+          <img class="catalog-sticker sticker-elf-hamster" src="assets/christmas-stickers/elf-hamster.png" alt="" loading="lazy" decoding="async" />
+          <img class="catalog-sticker sticker-scarf-corgi" src="assets/christmas-stickers/scarf-corgi.png" alt="" loading="lazy" decoding="async" />
+          <img class="catalog-sticker sticker-christmas-cat" src="assets/christmas-stickers/christmas-cat.png" alt="" loading="lazy" decoding="async" />
         </div>
         <div class="section-heading">
           <div>
-            <p class="eyebrow catalog-eyebrow">Una selección para ti</p>
             <h2>Cumplimos todas <br />tus <span>necesidades.</span></h2>
           </div>
           <p class="section-intro">
@@ -211,7 +218,7 @@
               <button class="program-window" id="open-programs-folder" type="button" aria-haspopup="dialog" aria-controls="programs-dialog" aria-label="Abrir carpeta de programas">
                 <span class="program-window-bar" aria-hidden="true"><i></i><i></i><i></i></span>
                 <div class="program-mark">
-                  <img src="assets/logo.png" alt="" />
+                  <img src="assets/logo.png" alt="" loading="lazy" decoding="async" />
                 </div>
                 <span class="program-window-caption">PROGRAMAS</span>
               </button>
@@ -238,10 +245,11 @@
         </div>
       </section>
 
-      <section class="wallpapers-section" id="fondos">
+      <section class="wallpapers-section interactive-wallpaper" id="fondos">
+        <span class="wallpaper-motion-layer" aria-hidden="true"></span>
         <div class="wallpapers-stickers" aria-hidden="true">
-          <img class="wallpapers-sticker wallpapers-snowman" src="assets/christmas-stickers/wallpaper-snowman.png?v=20261209-refined" alt="" />
-          <img class="wallpapers-sticker wallpapers-elf" src="assets/christmas-stickers/wallpaper-elf.png?v=20261209-refined" alt="" />
+          <img class="wallpapers-sticker wallpapers-snowman" src="assets/christmas-stickers/wallpaper-snowman.png?v=20261209-refined" alt="" loading="lazy" decoding="async" />
+          <img class="wallpapers-sticker wallpapers-elf" src="assets/christmas-stickers/wallpaper-elf.png?v=20261209-refined" alt="" loading="lazy" decoding="async" />
         </div>
         <div class="section wallpapers-inner">
           <div class="section-heading wallpapers-heading">
@@ -261,6 +269,7 @@
                 id="wallpaper-main-image"
                 src="assets/wallpapers/sheep-gamer.gif"
                 alt="Animación de Sheep Store jugando en una computadora"
+                loading="lazy"
                 decoding="async"
               />
               <div class="wallpaper-main-shade" aria-hidden="true"></div>
@@ -371,7 +380,8 @@
         </div>
       </section>
 
-      <section class="services-section" id="servicios">
+      <section class="services-section interactive-wallpaper" id="servicios">
+        <span class="wallpaper-motion-layer" aria-hidden="true"></span>
         <div class="section services-inner">
           <div class="services-copy">
             <p class="eyebrow">Reparación y cuidado integral</p>
@@ -416,7 +426,8 @@
         </div>
       </section>
 
-      <section class="about-section section" id="nosotros">
+      <section class="about-section section interactive-wallpaper" id="nosotros">
+        <span class="wallpaper-motion-layer" aria-hidden="true"></span>
         <div class="about-mark">
           <img class="about-image" src="assets/sheep-store-workspace.jpeg" alt="Espacio de trabajo tecnológico con varias pantallas y el logo de la oveja Sheep Store" loading="lazy" decoding="async" />
           <span class="about-cross" aria-hidden="true">✳</span><span class="about-word" aria-hidden="true">SHEEP<br />STORE</span>
@@ -433,7 +444,8 @@
         </div>
       </section>
 
-      <section class="contact-section" id="contacto">
+      <section class="contact-section interactive-wallpaper" id="contacto">
+        <span class="wallpaper-motion-layer" aria-hidden="true"></span>
         <div class="section contact-inner">
           <div class="contact-copy">
             <p class="eyebrow">Estamos para ayudarte</p>
@@ -476,8 +488,8 @@
           <span></span><span></span>
         </div>
         <div class="closing-dog-scene" aria-hidden="true">
-          <img src="assets/christmas-stickers/doghouse-christmas.png" alt="" />
-          <img class="closing-dog-tail" src="assets/christmas-stickers/dog-tail.png" alt="" />
+          <img src="assets/christmas-stickers/doghouse-christmas.png" alt="" loading="lazy" decoding="async" />
+          <img class="closing-dog-tail" src="assets/christmas-stickers/dog-tail.png" alt="" loading="lazy" decoding="async" />
         </div>
         <p class="eyebrow">Tu próximo paso empieza aquí</p>
         <h2>¿Listo para llevar<br />tus ideas <span>más lejos?</span></h2>
@@ -541,7 +553,7 @@
         <p class="programs-intro">15 programas disponibles. Las descargas de terceros te llevan al sitio oficial de cada desarrollador.</p>
         <div class="program-list">
           <article class="program-entry">
-            <div class="program-entry-icon" aria-hidden="true"><img src="assets/logo.png" alt="" /></div>
+            <div class="program-entry-icon" aria-hidden="true"><img src="assets/logo.png" alt="" loading="lazy" decoding="async" /></div>
             <div class="program-entry-info">
               <h3>SHEEP CENTER</h3>
               <p>Aplicación para Windows · Sheep Store</p>
@@ -557,98 +569,98 @@
             </a>
           </article>
           <article class="program-entry">
-            <div class="program-entry-icon" aria-hidden="true"><img src="assets/program-logos/battle-net.svg" alt="" /></div>
+            <div class="program-entry-icon" aria-hidden="true"><img src="assets/program-logos/battle-net.svg" alt="" loading="lazy" decoding="async" /></div>
             <div class="program-entry-info"><h3>Battle.net</h3><p>Launcher de Blizzard Entertainment</p></div>
             <a class="program-download" href="https://download.battle.net/en-us/desktop" target="_blank" rel="noopener noreferrer" aria-label="Descargar Battle.net desde el sitio oficial">
               <span class="program-download-label">Descargar</span><span class="program-platform" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M1 4.5 10 3.2v8.1H1V4.5Zm10.2-1.5L23 1v10.3H11.2V3Zm-10.2 9.5h9v8.2L1 19v-6.5Zm10.2 0H23v10.2l-11.8-1.7v-8.5Z" fill="currentColor"/></svg><span>Windows</span></span>
             </a>
           </article>
           <article class="program-entry">
-            <div class="program-entry-icon" aria-hidden="true"><img src="assets/program-logos/brave.svg" alt="" /></div>
+            <div class="program-entry-icon" aria-hidden="true"><img src="assets/program-logos/brave.svg" alt="" loading="lazy" decoding="async" /></div>
             <div class="program-entry-info"><h3>Brave</h3><p>Navegador web</p></div>
             <a class="program-download" href="https://brave.com/download/" target="_blank" rel="noopener noreferrer" aria-label="Descargar Brave desde el sitio oficial">
               <span class="program-download-label">Descargar</span><span class="program-platform" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M1 4.5 10 3.2v8.1H1V4.5Zm10.2-1.5L23 1v10.3H11.2V3Zm-10.2 9.5h9v8.2L1 19v-6.5Zm10.2 0H23v10.2l-11.8-1.7v-8.5Z" fill="currentColor"/></svg><span>Windows</span></span>
             </a>
           </article>
           <article class="program-entry">
-            <div class="program-entry-icon" aria-hidden="true"><img src="assets/program-logos/chrome.svg" alt="" /></div>
+            <div class="program-entry-icon" aria-hidden="true"><img src="assets/program-logos/chrome.svg" alt="" loading="lazy" decoding="async" /></div>
             <div class="program-entry-info"><h3>Google Chrome</h3><p>Navegador web</p></div>
             <a class="program-download" href="https://www.google.com/chrome/" target="_blank" rel="noopener noreferrer" aria-label="Descargar Google Chrome desde el sitio oficial">
               <span class="program-download-label">Descargar</span><span class="program-platform" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M1 4.5 10 3.2v8.1H1V4.5Zm10.2-1.5L23 1v10.3H11.2V3Zm-10.2 9.5h9v8.2L1 19v-6.5Zm10.2 0H23v10.2l-11.8-1.7v-8.5Z" fill="currentColor"/></svg><span>Windows</span></span>
             </a>
           </article>
           <article class="program-entry">
-            <div class="program-entry-icon" aria-hidden="true"><img src="assets/program-logos/duckduckgo.svg" alt="" /></div>
+            <div class="program-entry-icon" aria-hidden="true"><img src="assets/program-logos/duckduckgo.svg" alt="" loading="lazy" decoding="async" /></div>
             <div class="program-entry-info"><h3>DuckDuckGo</h3><p>Navegador privado</p></div>
             <a class="program-download" href="https://duckduckgo.com/app" target="_blank" rel="noopener noreferrer" aria-label="Descargar DuckDuckGo desde el sitio oficial">
               <span class="program-download-label">Descargar</span><span class="program-platform" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M1 4.5 10 3.2v8.1H1V4.5Zm10.2-1.5L23 1v10.3H11.2V3Zm-10.2 9.5h9v8.2L1 19v-6.5Zm10.2 0H23v10.2l-11.8-1.7v-8.5Z" fill="currentColor"/></svg><span>Windows</span></span>
             </a>
           </article>
           <article class="program-entry">
-            <div class="program-entry-icon" aria-hidden="true"><img src="assets/program-logos/epic-games.svg" alt="" /></div>
+            <div class="program-entry-icon" aria-hidden="true"><img src="assets/program-logos/epic-games.svg" alt="" loading="lazy" decoding="async" /></div>
             <div class="program-entry-info"><h3>Epic Games Launcher</h3><p>Juegos y tienda digital</p></div>
             <a class="program-download" href="https://store.epicgames.com/en-US/download" target="_blank" rel="noopener noreferrer" aria-label="Descargar Epic Games Launcher desde el sitio oficial">
               <span class="program-download-label">Descargar</span><span class="program-platform" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M1 4.5 10 3.2v8.1H1V4.5Zm10.2-1.5L23 1v10.3H11.2V3Zm-10.2 9.5h9v8.2L1 19v-6.5Zm10.2 0H23v10.2l-11.8-1.7v-8.5Z" fill="currentColor"/></svg><span>Windows</span></span>
             </a>
           </article>
           <article class="program-entry">
-            <div class="program-entry-icon" aria-hidden="true"><img src="assets/program-logos/firefox.svg" alt="" /></div>
+            <div class="program-entry-icon" aria-hidden="true"><img src="assets/program-logos/firefox.svg" alt="" loading="lazy" decoding="async" /></div>
             <div class="program-entry-info"><h3>Mozilla Firefox</h3><p>Navegador web</p></div>
             <a class="program-download" href="https://www.mozilla.org/firefox/new/" target="_blank" rel="noopener noreferrer" aria-label="Descargar Mozilla Firefox desde el sitio oficial">
               <span class="program-download-label">Descargar</span><span class="program-platform" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M1 4.5 10 3.2v8.1H1V4.5Zm10.2-1.5L23 1v10.3H11.2V3Zm-10.2 9.5h9v8.2L1 19v-6.5Zm10.2 0H23v10.2l-11.8-1.7v-8.5Z" fill="currentColor"/></svg><span>Windows</span></span>
             </a>
           </article>
           <article class="program-entry">
-            <div class="program-entry-icon" aria-hidden="true"><img src="assets/program-logos/opera-gx.svg" alt="" /></div>
+            <div class="program-entry-icon" aria-hidden="true"><img src="assets/program-logos/opera-gx.svg" alt="" loading="lazy" decoding="async" /></div>
             <div class="program-entry-info"><h3>Opera GX</h3><p>Navegador para gaming</p></div>
             <a class="program-download" href="https://www.opera.com/gx" target="_blank" rel="noopener noreferrer" aria-label="Descargar Opera GX desde el sitio oficial">
               <span class="program-download-label">Descargar</span><span class="program-platform" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M1 4.5 10 3.2v8.1H1V4.5Zm10.2-1.5L23 1v10.3H11.2V3Zm-10.2 9.5h9v8.2L1 19v-6.5Zm10.2 0H23v10.2l-11.8-1.7v-8.5Z" fill="currentColor"/></svg><span>Windows</span></span>
             </a>
           </article>
           <article class="program-entry">
-            <div class="program-entry-icon" aria-hidden="true"><img src="assets/program-logos/opera.svg" alt="" /></div>
+            <div class="program-entry-icon" aria-hidden="true"><img src="assets/program-logos/opera.svg" alt="" loading="lazy" decoding="async" /></div>
             <div class="program-entry-info"><h3>Opera</h3><p>Navegador web</p></div>
             <a class="program-download" href="https://www.opera.com/download" target="_blank" rel="noopener noreferrer" aria-label="Descargar Opera desde el sitio oficial">
               <span class="program-download-label">Descargar</span><span class="program-platform" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M1 4.5 10 3.2v8.1H1V4.5Zm10.2-1.5L23 1v10.3H11.2V3Zm-10.2 9.5h9v8.2L1 19v-6.5Zm10.2 0H23v10.2l-11.8-1.7v-8.5Z" fill="currentColor"/></svg><span>Windows</span></span>
             </a>
           </article>
           <article class="program-entry">
-            <div class="program-entry-icon" aria-hidden="true"><img src="assets/program-logos/pale-moon.ico" alt="" /></div>
+            <div class="program-entry-icon" aria-hidden="true"><img src="assets/program-logos/pale-moon.ico" alt="" loading="lazy" decoding="async" /></div>
             <div class="program-entry-info"><h3>Pale Moon</h3><p>Navegador web</p></div>
             <a class="program-download" href="https://www.palemoon.org/download.shtml" target="_blank" rel="noopener noreferrer" aria-label="Descargar Pale Moon desde el sitio oficial">
               <span class="program-download-label">Descargar</span><span class="program-platform" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M1 4.5 10 3.2v8.1H1V4.5Zm10.2-1.5L23 1v10.3H11.2V3Zm-10.2 9.5h9v8.2L1 19v-6.5Zm10.2 0H23v10.2l-11.8-1.7v-8.5Z" fill="currentColor"/></svg><span>Windows</span></span>
             </a>
           </article>
           <article class="program-entry">
-            <div class="program-entry-icon" aria-hidden="true"><img src="assets/program-logos/gunbound-peru.png" alt="" /></div>
+            <div class="program-entry-icon" aria-hidden="true"><img src="assets/program-logos/gunbound-peru.png" alt="" loading="lazy" decoding="async" /></div>
             <div class="program-entry-info"><h3>GunBound Perú</h3><p>Sitio oficial del editor Softnyx</p></div>
             <a class="program-download" href="https://www.softnyx.com/" target="_blank" rel="noopener noreferrer" aria-label="Visitar el sitio oficial de Softnyx para GunBound Perú">
               <span class="program-download-label">Visitar</span><span class="program-platform program-publisher" aria-hidden="true"><span>Softnyx ↗</span></span>
             </a>
           </article>
           <article class="program-entry">
-            <div class="program-entry-icon" aria-hidden="true"><img src="assets/program-logos/spotify.svg" alt="" /></div>
+            <div class="program-entry-icon" aria-hidden="true"><img src="assets/program-logos/spotify.svg" alt="" loading="lazy" decoding="async" /></div>
             <div class="program-entry-info"><h3>Spotify</h3><p>Música y podcasts</p></div>
             <a class="program-download" href="https://www.spotify.com/download/windows/" target="_blank" rel="noopener noreferrer" aria-label="Descargar Spotify desde el sitio oficial">
               <span class="program-download-label">Descargar</span><span class="program-platform" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M1 4.5 10 3.2v8.1H1V4.5Zm10.2-1.5L23 1v10.3H11.2V3Zm-10.2 9.5h9v8.2L1 19v-6.5Zm10.2 0H23v10.2l-11.8-1.7v-8.5Z" fill="currentColor"/></svg><span>Windows</span></span>
             </a>
           </article>
           <article class="program-entry">
-            <div class="program-entry-icon" aria-hidden="true"><img src="assets/program-logos/steam.svg" alt="" /></div>
+            <div class="program-entry-icon" aria-hidden="true"><img src="assets/program-logos/steam.svg" alt="" loading="lazy" decoding="async" /></div>
             <div class="program-entry-info"><h3>Steam</h3><p>Plataforma de juegos</p></div>
             <a class="program-download" href="https://store.steampowered.com/about/" target="_blank" rel="noopener noreferrer" aria-label="Descargar Steam desde el sitio oficial">
               <span class="program-download-label">Descargar</span><span class="program-platform" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M1 4.5 10 3.2v8.1H1V4.5Zm10.2-1.5L23 1v10.3H11.2V3Zm-10.2 9.5h9v8.2L1 19v-6.5Zm10.2 0H23v10.2l-11.8-1.7v-8.5Z" fill="currentColor"/></svg><span>Windows</span></span>
             </a>
           </article>
           <article class="program-entry">
-            <div class="program-entry-icon" aria-hidden="true"><img src="assets/program-logos/tor-browser.svg" alt="" /></div>
+            <div class="program-entry-icon" aria-hidden="true"><img src="assets/program-logos/tor-browser.svg" alt="" loading="lazy" decoding="async" /></div>
             <div class="program-entry-info"><h3>Tor Browser</h3><p>Navegador de The Tor Project</p></div>
             <a class="program-download" href="https://www.torproject.org/download/" target="_blank" rel="noopener noreferrer" aria-label="Descargar Tor Browser desde el sitio oficial">
               <span class="program-download-label">Descargar</span><span class="program-platform" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M1 4.5 10 3.2v8.1H1V4.5Zm10.2-1.5L23 1v10.3H11.2V3Zm-10.2 9.5h9v8.2L1 19v-6.5Zm10.2 0H23v10.2l-11.8-1.7v-8.5Z" fill="currentColor"/></svg><span>Windows</span></span>
             </a>
           </article>
           <article class="program-entry">
-            <div class="program-entry-icon" aria-hidden="true"><img src="assets/program-logos/iobit.ico" alt="" /></div>
+            <div class="program-entry-icon" aria-hidden="true"><img src="assets/program-logos/iobit.ico" alt="" loading="lazy" decoding="async" /></div>
             <div class="program-entry-info"><h3>Driver Booster</h3><p>Herramienta de actualización de drivers · IObit</p></div>
             <a class="program-download" href="https://www.iobit.com/downloadcenter.php?product=driver-booster-free-new&amp;insur=en_db" target="_blank" rel="noopener noreferrer" aria-label="Descargar Driver Booster desde el sitio oficial de IObit">
               <span class="program-download-label">Descargar</span><span class="program-platform" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M1 4.5 10 3.2v8.1H1V4.5Zm10.2-1.5L23 1v10.3H11.2V3Zm-10.2 9.5h9v8.2L1 19v-6.5Zm10.2 0H23v10.2l-11.8-1.7v-8.5Z" fill="currentColor"/></svg><span>Windows</span></span>
@@ -879,28 +891,71 @@
     </dialog>
     <dialog class="store-dialog" id="store-dialog" aria-labelledby="store-dialog-title">
       <div class="store-panel">
-        <div class="programs-header store-header">
-          <div>
-            <p class="eyebrow">Sheep Store / Tienda</p>
-            <h2 id="store-dialog-title">Tienda de tecnología</h2>
-            <p class="store-intro">PC de escritorio, laptops y accesorios en una sola tienda. Explora productos nuevos, Open Box y reacondicionados.</p>
+        <aside class="store-filter-drawer" id="store-filter-drawer" aria-labelledby="store-filter-drawer-title" aria-hidden="true" inert>
+          <div class="store-filter-drawer-heading">
+            <div>
+              <h3 id="store-filter-drawer-title">Filtrar productos</h3>
+              <p>Elige las características que buscas.</p>
+            </div>
+            <button class="store-filter-drawer-close" type="button" data-store-filter-close aria-label="Cerrar filtros">×</button>
           </div>
-          <button class="programs-close store-close" type="button" aria-label="Cerrar tienda de PC">×</button>
-        </div>
-        <div class="store-toolbar">
-          <div class="store-category-filters" role="group" aria-label="Filtrar productos por categoría">
-            <button class="store-filter is-active" type="button" data-store-category-filter="todos" aria-pressed="true">Todo</button>
-            <button class="store-filter" type="button" data-store-category-filter="computacion" aria-pressed="false">PC - Escritorio</button>
-            <button class="store-filter" type="button" data-store-category-filter="laptops" aria-pressed="false">Laptops</button>
-            <button class="store-filter" type="button" data-store-category-filter="accesorios" aria-pressed="false">Accesorios</button>
+          <div class="store-filter-fields">
+            <div class="store-filter-field">
+              <label for="store-max-price">Precio máximo (S/)</label>
+              <div class="store-filter-price-control">
+                <input id="store-max-price" type="number" min="0" step="any" inputmode="decimal" placeholder="Sin límite" />
+                <button class="store-price-reset" type="button" data-store-price-reset aria-label="Quitar el precio máximo" title="Quitar el precio máximo">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M20 11a8 8 0 1 1-2.34-5.66"></path>
+                    <path d="M20 4v5h-5"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <label class="store-filter-field" for="store-brand-filter">Marca
+              <select id="store-brand-filter">
+                <option value="todos">Todas las marcas</option>
+              </select>
+            </label>
+            <label class="store-filter-field" for="store-core-filter">Núcleos del procesador
+              <select id="store-core-filter">
+                <option value="todos">Cualquier cantidad</option>
+              </select>
+            </label>
           </div>
-          <div class="store-distribution-filters" role="group" aria-label="Filtrar productos por zona" hidden>
+          <p class="store-filter-help">Los núcleos se filtran solo en equipos con ese dato publicado.</p>
+          <p class="store-price-feedback" id="store-price-feedback" aria-live="polite">Sin límite máximo</p>
+        </aside>
+        <div class="store-panel-main">
+          <div class="programs-header store-header">
+            <div>
+              <p class="eyebrow">Sheep Store / Tienda</p>
+              <h2 id="store-dialog-title">Tienda de tecnología</h2>
+              <p class="store-intro">PC de escritorio, laptops y accesorios en una sola tienda. Explora productos nuevos, Open Box y reacondicionados.</p>
+            </div>
+            <button class="programs-close store-close" type="button" aria-label="Cerrar tienda de PC">×</button>
+          </div>
+          <div class="store-toolbar">
+            <div class="store-toolbar-top-row">
+              <button class="store-filter-drawer-toggle" type="button" data-store-filter-toggle aria-controls="store-filter-drawer" aria-expanded="false" aria-label="Abrir filtros" title="Abrir filtros">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="m14.5 5-7 7 7 7"></path>
+              </svg>
+              </button>
+              <div class="store-category-filters" role="group" aria-label="Filtrar productos por categoría">
+                <button class="store-filter is-active" type="button" data-store-category-filter="todos" aria-pressed="true">Todo</button>
+                <button class="store-filter" type="button" data-store-category-filter="computacion" aria-pressed="false">PC - Escritorio</button>
+                <button class="store-filter" type="button" data-store-category-filter="laptops" aria-pressed="false">Laptops</button>
+                <button class="store-filter" type="button" data-store-category-filter="accesorios" aria-pressed="false">Accesorios</button>
+              </div>
+            </div>
+            <div class="store-distribution-filters" role="group" aria-label="Filtrar productos por zona" hidden>
             <span>Zona:</span>
             <button class="store-filter is-active" type="button" data-store-distribution-filter="todos" aria-pressed="true">Todo</button>
             <button class="store-filter" type="button" data-store-distribution-filter="gamer" aria-pressed="false">Gamer</button>
             <button class="store-filter" type="button" data-store-distribution-filter="oficina" aria-pressed="false">Oficina / hogar</button>
           </div>
-          <div class="store-toolbar-options">
+            <div class="store-toolbar-options">
           <div class="store-filters" role="group" aria-label="Filtrar productos por condición">
             <button class="store-filter is-active" type="button" data-store-filter="todos" aria-pressed="true">Todos</button>
             <button class="store-filter" type="button" data-store-filter="nuevo" aria-pressed="false">Nuevas</button>
@@ -915,7 +970,7 @@
             <article class="store-product-card store-configurable-product" data-store-category="computacion" data-store-distribution="oficina" data-store-condition="nuevo" data-product-id="sheep-office-i3" data-product-name="Core i3 tercera generación">
               <div class="store-product-art store-art-office" aria-hidden="true">
                 <span class="store-product-tag">OFICINA</span>
-                <img class="store-pc-image store-office-image" src="assets/pc-sheep-office.png" alt="" loading="eager" decoding="async" />
+                <img class="store-pc-image store-office-image" src="assets/pc-sheep-office.png" alt="" loading="lazy" decoding="async" />
               </div>
               <div class="store-product-info">
                 <p class="store-product-kind">PC DE OFICINA</p>
@@ -927,7 +982,7 @@
             <article class="store-product-card store-configurable-product" data-store-category="computacion" data-store-distribution="oficina" data-store-condition="nuevo" data-product-id="sheep-office-i5" data-product-name="Core i5 tercera generación">
               <div class="store-product-art store-art-office" aria-hidden="true">
                 <span class="store-product-tag">OFICINA</span>
-                <img class="store-pc-image store-office-image" src="assets/pc-sheep-office.png" alt="" loading="eager" decoding="async" />
+                <img class="store-pc-image store-office-image" src="assets/pc-sheep-office.png" alt="" loading="lazy" decoding="async" />
               </div>
               <div class="store-product-info">
                 <p class="store-product-kind">PC DE OFICINA</p>
@@ -939,7 +994,7 @@
             <article class="store-product-card store-configurable-product" data-store-category="computacion" data-store-distribution="oficina" data-store-condition="nuevo" data-product-id="sheep-office-i7" data-product-name="Core i7 tercera generación">
               <div class="store-product-art store-art-office" aria-hidden="true">
                 <span class="store-product-tag">OFICINA</span>
-                <img class="store-pc-image store-office-image" src="assets/pc-sheep-office.png" alt="" loading="eager" decoding="async" />
+                <img class="store-pc-image store-office-image" src="assets/pc-sheep-office.png" alt="" loading="lazy" decoding="async" />
               </div>
               <div class="store-product-info">
                 <p class="store-product-kind">PC DE OFICINA</p>
@@ -1178,12 +1233,13 @@
             <p class="store-cart-disclaimer">Al elegir un canal se descargará el resumen PDF y se abrirá el mensaje listo para enviar. En WhatsApp podrás adjuntar el PDF descargado. Precios referenciales; no se realizan pagos en línea.</p>
           </aside>
         </div>
-        <p class="visually-hidden" id="store-status" role="status" aria-live="polite"></p>
+          <p class="visually-hidden" id="store-status" role="status" aria-live="polite"></p>
+        </div>
       </div>
       <dialog class="office-config-dialog" id="office-config-dialog" aria-labelledby="office-config-title">
         <div class="office-config-panel">
           <div class="office-config-image">
-            <img src="assets/pc-sheep-office.png" alt="Gabinete de PC de oficina Sheep Store" />
+            <img src="assets/pc-sheep-office.png" alt="Gabinete de PC de oficina Sheep Store" loading="lazy" decoding="async" />
             <span class="office-config-tag">PC DE OFICINA</span>
           </div>
           <div class="office-config-content">
